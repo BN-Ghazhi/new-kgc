@@ -1,0 +1,129 @@
+import { churchInfo } from "@/data/site";
+import { sermonPlatforms } from "@/data/sermons";
+import type { ChurchEvent, Sermon, Branch, Leader } from "@/types";
+
+const siteUrl = "https://www.kingdomgracechapel.org";
+
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    name: churchInfo.name,
+    alternateName: churchInfo.shortName,
+    slogan: churchInfo.slogan,
+    url: siteUrl,
+    logo: `${siteUrl}${churchInfo.logo}`,
+    image: `${siteUrl}${churchInfo.logo}`,
+    telephone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: churchInfo.headquarters.address,
+      addressCountry: churchInfo.country,
+    },
+    sameAs: Array.from(
+      new Set([
+        ...churchInfo.social.map((s) => s.url),
+        sermonPlatforms.youtube.url,
+        sermonPlatforms.facebook.url,
+      ])
+    ),
+  };
+}
+
+export function eventSchema(event: ChurchEvent) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    startDate: event.startDate,
+    endDate: event.endDate ?? event.startDate,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: event.venue,
+    },
+    description: event.description,
+    organizer: {
+      "@type": "Organization",
+      name: churchInfo.name,
+      url: siteUrl,
+    },
+  };
+}
+
+export function sermonSchema(sermon: Sermon) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: sermon.title,
+    description: sermon.description,
+    uploadDate: sermon.date,
+    thumbnailUrl: `${siteUrl}${sermon.thumbnail}`,
+    publisher: {
+      "@type": "Organization",
+      name: churchInfo.name,
+    },
+  };
+}
+
+const SCHEMA_DAY_OF_WEEK: Record<string, string> = {
+  sunday: "https://schema.org/Sunday",
+  monday: "https://schema.org/Monday",
+  tuesday: "https://schema.org/Tuesday",
+  wednesday: "https://schema.org/Wednesday",
+  thursday: "https://schema.org/Thursday",
+  friday: "https://schema.org/Friday",
+  saturday: "https://schema.org/Saturday",
+};
+
+export function branchSchema(branch: Branch) {
+  const openingHoursSpecification = branch.serviceTimes
+    .filter((s) => s.startTime && s.endTime)
+    .map((s) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: SCHEMA_DAY_OF_WEEK[s.day.toLowerCase()] ?? s.day,
+      opens: s.startTime,
+      closes: s.endTime,
+      description: s.name,
+    }));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    name: branch.displayName,
+    parentOrganization: {
+      "@type": "Church",
+      name: churchInfo.name,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: branch.city,
+      addressRegion: branch.region,
+      ...(branch.address ? { streetAddress: branch.address } : {}),
+    },
+    ...(branch.googleMaps ? { hasMap: branch.googleMaps } : {}),
+    ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
+  };
+}
+
+export function personSchema(leader: Leader) {
+  const facebook = leader.social?.find((s) => s.platform === "facebook");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: leader.name,
+    jobTitle: leader.position,
+    ...(leader.title ? { honorificPrefix: leader.title } : {}),
+    affiliation: {
+      "@type": "Church",
+      name: churchInfo.name,
+    },
+    ...(leader.education ? { alumniOf: leader.education } : {}),
+    ...(facebook ? { sameAs: [facebook.url] } : {}),
+    ...(leader.imageAlt
+      ? { image: `${siteUrl}${leader.photo}`, description: leader.imageAlt }
+      : {}),
+  };
+}

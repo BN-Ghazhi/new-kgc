@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+:root {
+  /* Core brand palette — edit here to re-theme the entire site.
+     Built from the chapel crest: magenta #9e005d, gold #fcf281 and
+     crimson #d72e28.
+
+     The crest's magenta is fully saturated, which is right for a small
+     emblem but harsh across large areas. So the ramp below keeps the
+     crest's hue (~324°) and eases saturation back as lightness drops:
+     deep, slightly muted plums carry the big surfaces, while the pure
+     crest magenta is held back for accents where it earns attention. */
+  --color-primary-dark: #390924;
+  --color-primary: #690742;
+  /* The crest magenta itself — accents, highlights, gradient tips. */
+  --color-primary-mid: #95045b;
+  --color-primary-light: #b62b83;
+  /* Gold, brought down from the crest's near-white tint so it reads as
+     metal on light backgrounds instead of washing out. */
+  --color-secondary: #dfb52a;
+  --color-secondary-light: #f5d866;
+  --color-accent: #d62f29;
+  --color-accent-light: #e45d4e;
+  --color-background: #ffffff;
+  /* Neutrals share the brand hue at very low saturation, so greys read as
+     part of the palette rather than as a cold, unrelated wash. */
+  --color-background-soft: #fbf4f7;
+  /* Deep purple — the header sits on this. The hue is pushed toward violet
+     (~300°) rather than the crest's magenta (~324°), which is what reads as
+     "purple" rather than another shade of the brand plum, and it keeps the
+     header distinct from the announcement bar above it. */
+  --color-purple-deep: #371037;
+  --color-grey-light: #ecdfe6;
+  --color-text-dark: #281a22;
+  --color-text-muted: #785e6d;
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-poppins);
+
+  /* Shared corner scale — softly rounded rather than pill-shaped, so the
+     design reads as refined without losing its editorial structure.
+     Declared here as literals: `@theme inline` only aliases these names,
+     so a value defined solely inside that block would resolve to itself. */
+  --radius-card: 14px;
+  --radius-control: 10px;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-mid: var(--color-primary-mid);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-light: var(--color-secondary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+  --color-background: var(--color-background);
+  --color-background-soft: var(--color-background-soft);
+  --color-purple-deep: var(--color-purple-deep);
+  --color-grey-light: var(--color-grey-light);
+  --color-text-dark: var(--color-text-dark);
+  --color-text-muted: var(--color-text-muted);
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-poppins);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+}
+
+/* ==========================================================================
+   Motion & elevation system
+   Two shared scales so animation and shadow stay consistent site-wide:
+   --ease-* / --duration-* for timing, --shadow-* for depth.
+   Prefer these tokens over ad-hoc values in components.
+   ========================================================================== */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Interaction feedback — must stay snappy or controls feel unresponsive. */
+  --duration-fast: 220ms;
+  --duration-base: 320ms;
+  /* Entrance / scroll-reveal. Deliberate, but not so long that the motion
+     has already finished by the time the eye reaches the section — at
+     ~900ms the reveal effectively read as "already there". */
+  --duration-entrance: 620ms;
+  --duration-slow: 640ms;
+
+  /* Tinted with the brand magenta rather than neutral black, so elevation
+     reads as part of the palette instead of a grey wash. The scale is
+     deliberately shallow — this design leans on borders and flat colour
+     blocks for structure, with shadow reserved for genuine lift. */
+  --shadow-xs: 0 1px 1px 0 rgb(57 9 36 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(57 9 36 / 0.06);
+  --shadow-md: 0 2px 8px -2px rgb(57 9 36 / 0.09), 0 1px 3px -1px rgb(57 9 36 / 0.06);
+  --shadow-lg: 0 8px 20px -6px rgb(57 9 36 / 0.13), 0 3px 8px -4px rgb(57 9 36 / 0.08);
+  --shadow-xl: 0 18px 40px -12px rgb(57 9 36 / 0.2), 0 6px 16px -8px rgb(57 9 36 / 0.1);
+  --shadow-glow-secondary: 0 6px 18px -6px rgb(223 181 42 / 0.45);
+}
+
+@theme inline {
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-glow-secondary: var(--shadow-glow-secondary);
+
+  --ease-out-soft: var(--ease-out-soft);
+  --ease-out-quart: var(--ease-out-quart);
+
+  /* Entrance animations run on --duration-entrance, deliberately slower than
+     --duration-base (which is tuned for hover/press feedback, where anything
+     this long would feel laggy). */
+  --animate-fade-in: fade-in var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-fade-up: fade-up var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-fade-down: fade-down var(--duration-fast) var(--ease-out-soft) both;
+  --animate-scale-in: scale-in var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-slide-in-right: slide-in-right var(--duration-entrance) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(1rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Scroll-reveal: elements start hidden and are unhidden by Reveal.tsx once
+   they intersect the viewport. The `.is-visible` class is what animates.
+   `no-js`/unsupported fallback: see the :not() rule below. */
+.reveal {
+  opacity: 0;
+  /* Travel scales with duration — a short slide over a long duration reads
+     as sluggish rather than smooth. Far enough to be legible as movement:
+     under ~2rem the reveal is easy to miss entirely. */
+  transform: translate3d(0, 3rem, 0);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-soft),
+    transform var(--duration-slow) var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Once revealed, drop the compositor hint so long pages don't retain
+   dozens of promoted layers. */
+.reveal.is-settled {
+  will-change: auto;
+}
+
+/* Hover response shared by cards. Kept as a utility class so every card
+   surface behaves identically. This design favours a colour-and-border
+   shift over a bounce, so the lift is a subtle 2px rather than 4px. */
+.hover-lift {
+  transition:
+    transform var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Media inside a card should follow the card's own corner radius, so the
+   image never squares off against a rounded frame. */
+.card-media {
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Editorial section marker
+   Sections are introduced by a rule-and-eyebrow pair rather than a centred
+   underline. `.eyebrow-rule` draws the short leading rule before the label.
+   ========================================================================== */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow-rule::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  flex: none;
+  border-radius: 2px;
+  /* Fades out at the far end so the marker feels drawn rather than stamped. */
+  background: linear-gradient(
+    to right,
+    var(--color-secondary),
+    color-mix(in srgb, var(--color-secondary) 20%, transparent)
+  );
+}
+
+.eyebrow-rule.justify-center::before {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-secondary) 20%, transparent),
+    var(--color-secondary)
+  );
+}
+
+/* ==========================================================================
+   Surface treatments
+   Richer backdrops for the full-bleed dark sections, so large colour fields
+   have depth instead of reading as flat blocks.
+   ========================================================================== */
+
+/* Deep brand gradient. Three stops through the plum ramp rather than two,
+   so the field has a genuine sense of depth instead of a flat wash, plus a
+   restrained magenta bloom off the top-left and a warm gold cast low-right
+   picked up from the crest's gilding. Interpolated in OKLCH so the midtones
+   stay rich rather than greying out the way sRGB blending does. */
+.surface-deep {
+  background:
+    radial-gradient(
+      55rem 32rem at 8% -12%,
+      color-mix(in srgb, var(--color-primary-mid) 55%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      42rem 30rem at 96% 108%,
+      color-mix(in srgb, var(--color-secondary) 14%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      158deg in oklch,
+      var(--color-primary) 0%,
+      color-mix(in srgb, var(--color-primary) 62%, var(--color-primary-dark)) 46%,
+      var(--color-primary-dark) 100%
+    );
+}
+
+/* Soft tinted panel used behind alternating light sections. A whisper of
+   gold on one side and blush on the other keeps large light areas from
+   reading as flat off-white. */
+.surface-soft {
+  background:
+    radial-gradient(
+      46rem 28rem at 88% -5%,
+      color-mix(in srgb, var(--color-secondary) 9%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      40rem 26rem at 4% 104%,
+      color-mix(in srgb, var(--color-primary-mid) 6%, transparent),
+      transparent 55%
+    ),
+    var(--color-background-soft);
+}
+
+/* Bright band for a call to action wedged between two dark sections.
+   Lifted well above --color-primary and pushed toward the crest magenta so
+   it separates cleanly from `.surface-deep` on either side, instead of the
+   three fields reading as one continuous gradient. */
+.surface-accent {
+  background:
+    radial-gradient(
+      40rem 24rem at 100% 50%,
+      color-mix(in srgb, var(--color-secondary) 20%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      100deg in oklch,
+      var(--color-primary-mid) 0%,
+      var(--color-primary-light) 100%
+    );
+}
+
+/* Hairline gold rule used to cap sections and cards. */
+.rule-gold {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-secondary),
+    transparent
+  );
+}
+
+/* Thin top keyline used to separate stacked full-bleed sections without
+   adding another shadow or border-heavy container. */
+.section-keyline {
+  border-top: 1px solid var(--color-grey-light);
+}
+
+/* Underline that grows from the left on hover — used for nav links. */
+.link-underline {
+  position: relative;
+}
+
+/* Inset to the link's horizontal padding so the rule sits under the text
+   rather than spanning the full hit area. */
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: var(--underline-inset, 0px);
+  right: var(--underline-inset, 0px);
+  bottom: -4px;
+  height: 2px;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out-soft);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Reduced motion
+   Anything that moves must degrade to a plain, instant state here.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Never leave content stranded at opacity 0 when transitions are off. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Overscrolling past the top exposes the root element's background, not
+     the body's. Painting it with the announcement bar's colour means the
+     rubber-band area matches the bar instead of flashing white. Keep this
+     in sync with AnnouncementBar's background. */
+  background: var(--color-primary);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-dark);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Poppins is geometric and reads wide, so headings are tightened on both
+   tracking and leading to keep large type from sprawling. */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+}
+
+.font-signature {
+  font-family: var(--font-signature), cursive;
+  font-weight: 600;
+}
+
+/* Visible focus states for keyboard navigation, applied globally */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.container-app {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-app {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
