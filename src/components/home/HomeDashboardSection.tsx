@@ -125,12 +125,19 @@ export default function HomeDashboardSection() {
                   sizes="(min-width: 1024px) 400px, 100vw"
                   className="object-cover"
                 />
+                {/* A month-precision event's day is a placeholder, so the
+                    badge shows month over year rather than a date we don't
+                    actually have. */}
                 <div className="absolute left-3 top-3 rounded-control bg-secondary px-2.5 py-1.5 text-center leading-none text-primary-dark">
                   <p className="text-sm font-bold">
-                    {new Date(upcomingEvent.startDate).getDate()}
+                    {upcomingEvent.datePrecision === "month"
+                      ? new Date(upcomingEvent.startDate).toLocaleDateString("en-US", { month: "short" })
+                      : new Date(upcomingEvent.startDate).getDate()}
                   </p>
                   <p className="text-[10px] font-semibold uppercase">
-                    {new Date(upcomingEvent.startDate).toLocaleDateString("en-US", { month: "short" })}
+                    {upcomingEvent.datePrecision === "month"
+                      ? new Date(upcomingEvent.startDate).getFullYear()
+                      : new Date(upcomingEvent.startDate).toLocaleDateString("en-US", { month: "short" })}
                   </p>
                 </div>
               </div>

@@ -6,7 +6,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EventRegistrationForm from "@/components/forms/EventRegistrationForm";
 import { events } from "@/data/events";
-import { formatDate } from "@/lib/utils";
+import { formatEventDate } from "@/lib/utils";
 import { eventSchema } from "@/lib/structuredData";
 import Reveal from "@/components/ui/Reveal";
 
@@ -70,8 +70,7 @@ export default async function EventDetailPage({
                 <div>
                   <dt className="text-xs text-text-muted">Date</dt>
                   <dd className="text-sm font-medium text-text-dark">
-                    {formatDate(event.startDate)}
-                    {event.endDate ? ` – ${formatDate(event.endDate)}` : ""}
+                    {formatEventDate(event)}
                   </dd>
                 </div>
               </div>

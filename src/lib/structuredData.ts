@@ -36,8 +36,16 @@ export function eventSchema(event: ChurchEvent) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
-    startDate: event.startDate,
-    endDate: event.endDate ?? event.startDate,
+    // ISO 8601 allows a bare "YYYY-MM", which schema.org accepts. For a
+    // month-precision event that is emitted instead of the placeholder day, so
+    // search engines aren't told a specific date we haven't confirmed.
+    startDate:
+      event.datePrecision === "month"
+        ? event.startDate.slice(0, 7)
+        : event.startDate,
+    ...(event.datePrecision === "month"
+      ? {}
+      : { endDate: event.endDate ?? event.startDate }),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {

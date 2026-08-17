@@ -7,6 +7,7 @@ import EventCard from "@/components/cards/EventCard";
 import EmptyState from "@/components/ui/EmptyState";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { events, eventCategories } from "@/data/events";
+import { formatEventDate } from "@/lib/utils";
 import Reveal from "@/components/ui/Reveal";
 
 export default function EventsListingClient() {
@@ -50,7 +51,7 @@ export default function EventsListingClient() {
                 </a>
               </div>
               <div className="rounded-card bg-white/10 p-6 text-sm">
-                <p><span className="text-white/60">Date:</span> {new Date(featured.startDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+                <p><span className="text-white/60">Date:</span> {formatEventDate(featured)}</p>
                 <p className="mt-2"><span className="text-white/60">Time:</span> {featured.time}</p>
                 <p className="mt-2"><span className="text-white/60">Venue:</span> {featured.venue}</p>
               </div>

@@ -48,17 +48,22 @@ export const events: ChurchEvent[] = [
     slug: "greater-grace-convention",
     title: "Greater Grace Convention",
     image: "/images/events/event-1.svg",
-    // [PLACEHOLDER DATES] Only the month (October) is verified.
-    startDate: "2026-10-14",
-    endDate: "2026-10-18",
-    time: "[Placeholder — confirm daily times]",
+    /**
+     * Only the MONTH is verified, so this is the 1st of October purely to give
+     * the event a sortable position — `datePrecision: "month"` stops the UI
+     * from ever printing that day. No `endDate`: the convention's length has
+     * not been confirmed either.
+     */
+    startDate: "2026-10-01",
+    datePrecision: "month",
+    time: "Daily times to be announced",
     // Confirmed: the convention is always held at the Weija headquarters.
     // `branchSlug` is what ties the event to that branch's page; `venue` is
     // free display text, so it uses the visitor-facing headquarters name.
     venue: "Kingdom Grace Chapel — Weija Headquarters",
     branchSlug: "weija-headquarters",
     description:
-      "[Placeholder dates and times — not yet confirmed.] Greater Grace is our annual convention, held each October at our Weija headquarters. Believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead.",
+      "Greater Grace is our annual convention, held each October at our Weija headquarters. Believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead. The exact dates and daily times for this year's convention will be announced soon.",
     speaker: churchInfo.generalOverseer.name,
     category: "Conference",
   },

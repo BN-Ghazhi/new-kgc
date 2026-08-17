@@ -11,7 +11,32 @@ import type { ChurchInfo } from "@/types";
  * launch, since it now drives the "years of faithfulness" figure shown in
  * the homepage hero.
  */
-const FOUNDING_YEAR = 1991;
+export const FOUNDING_YEAR = 1991;
+
+/**
+ * Year the Founder and General Overseer entered full-time ministry, used to
+ * derive his years of ministry experience the same way `FOUNDING_YEAR` drives
+ * the church's age — so neither figure has to be edited each January.
+ *
+ * ⚠️ Derived from the verified statement of "39 years of ministry experience"
+ * as published in 2026, which places the start at 1987. The exact year has NOT
+ * itself been confirmed by church leadership — confirm it before launch.
+ */
+const MINISTRY_START_YEAR = 1987;
+
+/**
+ * Whole years elapsed since `year`, in Africa/Accra terms.
+ *
+ * Deliberately year-granular: the church publishes anniversaries by year, not
+ * to the day, and no founding month/day has been verified. Computed at render
+ * time so the figures roll over on their own.
+ */
+export function yearsSince(year: number) {
+  return new Date().getFullYear() - year;
+}
+
+/** Years of ministry experience for the Founder and General Overseer. */
+export const generalOverseerYearsInMinistry = yearsSince(MINISTRY_START_YEAR);
 
 /**
  * SINGLE SOURCE OF TRUTH for church-wide details.
@@ -107,7 +132,7 @@ export const churchInfo: ChurchInfo = {
    * Derived from the founding year rather than hardcoded — the previous
    * fixed `34` silently became wrong every January.
    */
-  yearsSinceFounding: new Date().getFullYear() - FOUNDING_YEAR,
+  yearsSinceFounding: yearsSince(FOUNDING_YEAR),
   contact: {
     phone: "+233 24 463 4135",
     phoneLink: "tel:+233244634135",

@@ -7,6 +7,10 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
   const date = new Date(event.startDate);
   const day = date.toLocaleDateString("en-GB", { day: "numeric" });
   const month = date.toLocaleDateString("en-GB", { month: "short" });
+  const year = date.toLocaleDateString("en-GB", { year: "numeric" });
+  // A month-precision event's day is a placeholder, so the badge shows the
+  // month over the year instead of announcing a date we don't have.
+  const isMonthOnly = event.datePrecision === "month";
 
   return (
     <article className="hover-lift group overflow-hidden rounded-card border border-grey-light bg-white shadow-sm hover:border-secondary/70">
@@ -21,10 +25,10 @@ export default function EventCard({ event }: { event: ChurchEvent }) {
           />
           <div className="absolute left-3 top-3 flex w-14 flex-col items-center rounded-control bg-white py-2 shadow-md">
             <span className="font-display text-xl leading-none text-primary-dark">
-              {day}
+              {isMonthOnly ? month : day}
             </span>
             <span className="text-[10px] font-semibold uppercase tracking-wide text-secondary">
-              {month}
+              {isMonthOnly ? year : month}
             </span>
           </div>
         </div>

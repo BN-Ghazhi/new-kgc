@@ -217,6 +217,17 @@ export interface ChurchEvent {
   image: string;
   startDate: string; // ISO
   endDate?: string; // ISO
+  /**
+   * How precisely the date above is actually known.
+   *
+   * "day"   — exact dates confirmed; render them in full.
+   * "month" — only the month is confirmed. `startDate` is then the 1st of that
+   *           month, present purely so the event can be sorted and filtered;
+   *           the UI must show month and year only, never the day.
+   *
+   * Defaults to "day" when omitted.
+   */
+  datePrecision?: "day" | "month";
   time: string; // placeholder-friendly display string
   /** Free display text for the location, shown to visitors. */
   venue: string;

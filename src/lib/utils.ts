@@ -1,4 +1,4 @@
-import type { Branch, ServiceTime } from "@/types";
+import type { Branch, ChurchEvent, ServiceTime } from "@/types";
 import { branches } from "@/data/branches";
 import { leadership } from "@/data/leadership";
 import { ministries } from "@/data/ministries";
@@ -16,6 +16,25 @@ export function formatDate(iso: string, options?: Intl.DateTimeFormatOptions) {
     year: "numeric",
     ...options,
   });
+}
+
+/**
+ * Renders an event's date at the precision that is actually known.
+ *
+ * For a month-precision event this deliberately omits the day — its
+ * `startDate` carries a placeholder day (the 1st) only so the event can be
+ * sorted, and printing it would present a guess as a confirmed date.
+ */
+export function formatEventDate(event: ChurchEvent) {
+  if (event.datePrecision === "month") {
+    return formatDate(event.startDate, {
+      day: undefined,
+      month: "long",
+      year: "numeric",
+    });
+  }
+  const start = formatDate(event.startDate);
+  return event.endDate ? `${start} – ${formatDate(event.endDate)}` : start;
 }
 
 export function getLeaderBySlug(slug?: string) {
