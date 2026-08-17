@@ -59,11 +59,15 @@ export const metadata: Metadata = {
     description: churchInfo.slogan,
     images: [churchInfo.logo],
   },
-  icons: {
-    // The official crest is detailed and loses legibility at favicon size,
-    // so a simplified mark is used here instead. See README for details.
-    icon: "/icons/favicon.svg",
-  },
+  // Icons are NOT declared here on purpose. Next.js picks up `favicon.ico`,
+  // `icon.png` and `apple-icon.png` from this directory automatically, and an
+  // explicit `icons` entry would override those files. This previously pointed
+  // at a placeholder "KGC" SVG, which is what browsers actually showed in the
+  // tab instead of the church crest.
+  //
+  // Those files are generated from the official crest, cropped to the inner
+  // emblem (chapel, globe, eagle) — the full logo's outer ring of text is
+  // unreadable at 16px and turns the icon into a smudge.
 };
 
 export default function RootLayout({

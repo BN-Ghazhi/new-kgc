@@ -121,7 +121,21 @@ The following must be confirmed with church leadership before launch:
 
 ## A Note on the Logo
 
-The official crest (`public/images/kingdom-grace-chapel-logo.png`) is used unmodified in the header, mobile navigation, footer, and Open Graph metadata via `next/image`. It is **not** used as the favicon: the crest's fine text ring and detail lose legibility at 16–32px, so a simplified "KGC" mark (`public/icons/favicon.svg`) is kept for the browser tab icon instead, per the "only if it remains clear and legible at small sizes" guidance. Replace the favicon with a simplified crest mark if one is produced later.
+The official crest (`public/images/kingdom-grace-chapel-logo.png`) is used unmodified in the header, mobile navigation, footer, and Open Graph metadata via `next/image`.
+
+The browser tab icon is a **simplified crop of that same crest**, so the tab still shows the church's own mark. The full logo is not used directly: its outer ring of text ("KINGDOM GRACE CHAPEL" / "TAKING THE GRACE TO THE WORLD") is unreadable at 16–32px and reduces the icon to a smudge. The favicon therefore crops to the inner emblem — the chapel, globe and eagle — and adds a solid magenta rim so the mark still reads as the crest at tab size.
+
+These live in `src/app/` and are picked up automatically by Next.js's file conventions:
+
+| File | Purpose |
+| --- | --- |
+| `favicon.ico` | Browser tab (16/32/48px) |
+| `icon.png` | 192px — Android, PWA, high-DPI |
+| `apple-icon.png` | 180px — iOS home screen (opaque, as iOS ignores transparency) |
+
+Do **not** add an `icons` key to the `metadata` export in `layout.tsx`: an explicit entry overrides these files. A placeholder `icons.icon` pointing at a generic "KGC" SVG was previously why the tab showed a navy "KGC" square rather than the crest.
+
+To regenerate them after the crest artwork changes, crop the logo to the inner emblem (radius ≈132 of the 512px source, centred) and export the three files above.
 
 ## Domain Used in Metadata
 
