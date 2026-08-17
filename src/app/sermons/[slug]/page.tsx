@@ -123,21 +123,21 @@ export default async function SermonDetailPage({
             <h3 className="font-display text-lg text-primary-dark">Sermon Details</h3>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between gap-3">
-                <dt className="text-text-muted">Speaker</dt>
-                <dd className="text-right font-medium text-text-dark">{sermon.speaker}</dd>
+                <dt className="shrink-0 text-text-muted">Speaker</dt>
+                <dd className="min-w-0 text-right font-medium text-text-dark">{sermon.speaker}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-text-muted">Date</dt>
-                <dd className="text-right font-medium text-text-dark">{formatDate(sermon.date)}</dd>
+                <dt className="shrink-0 text-text-muted">Date</dt>
+                <dd className="min-w-0 text-right font-medium text-text-dark">{formatDate(sermon.date)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-text-muted">Scripture</dt>
-                <dd className="text-right font-medium text-text-dark">{sermon.scripture}</dd>
+                <dt className="shrink-0 text-text-muted">Scripture</dt>
+                <dd className="min-w-0 text-right font-medium text-text-dark">{sermon.scripture}</dd>
               </div>
               {sermon.series && (
                 <div className="flex justify-between gap-3">
-                  <dt className="text-text-muted">Series</dt>
-                  <dd className="text-right font-medium text-text-dark">{sermon.series}</dd>
+                  <dt className="shrink-0 text-text-muted">Series</dt>
+                  <dd className="min-w-0 text-right font-medium text-text-dark">{sermon.series}</dd>
                 </div>
               )}
             </dl>

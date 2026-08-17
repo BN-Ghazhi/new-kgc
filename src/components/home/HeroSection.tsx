@@ -58,7 +58,10 @@ export default function HeroSection() {
           <div className="animate-fade-up mt-12 flex flex-wrap items-start gap-x-10 gap-y-5 border-t border-white/20 pt-7 text-sm text-white/80 [animation-delay:600ms]">
             {/* The years-of-faithfulness figure now reads as the first item
                 in this strip rather than as a separate floating card. */}
-            <span className="flex items-baseline gap-2.5 border-r border-white/15 pr-10">
+            {/* The divider is suppressed until sm: — once the strip wraps to a
+                single column on narrow screens a right-hand rule reads as a
+                stray mark rather than a separator. */}
+            <span className="flex items-baseline gap-2.5 sm:border-r sm:border-white/15 sm:pr-10">
               <span className="font-display text-3xl leading-none text-secondary">
                 {churchInfo.yearsSinceFounding}+
               </span>
@@ -84,13 +87,13 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${headquarters.displayName} location in Google Maps (opens in a new tab)`}
-                  className="group flex items-center gap-2 rounded-control transition-colors hover:text-secondary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
+                  className="group flex items-start gap-2 rounded-control transition-colors hover:text-secondary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
                 >
                   <MapPin
-                    className="h-4 w-4 shrink-0 text-secondary transition-transform group-hover:scale-110"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-secondary transition-transform group-hover:scale-110"
                     aria-hidden
                   />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block font-semibold text-white underline decoration-secondary/50 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary">
                       {headquarters.displayName}
                     </span>

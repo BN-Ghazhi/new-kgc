@@ -119,7 +119,7 @@ export default function GivePage() {
                 Contact the Finance Office
               </h3>
               <div className="mt-2 space-y-1 text-sm text-text-muted">
-                <a href={churchInfo.contact.emailLink} className="block hover:text-primary">
+                <a href={churchInfo.contact.emailLink} className="block break-all hover:text-primary">
                   {churchInfo.contact.email}
                 </a>
                 <a href={churchInfo.contact.phoneLink} className="block hover:text-primary">

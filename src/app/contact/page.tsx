@@ -62,10 +62,10 @@ export default function ContactPage() {
                 </a>
                 <a
                   href={churchInfo.contact.emailLink}
-                  className="flex items-center gap-2 hover:text-primary"
+                  className="flex items-start gap-2 hover:text-primary"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                  {churchInfo.contact.email}
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  <span className="min-w-0 break-all">{churchInfo.contact.email}</span>
                 </a>
               </div>
             </div>

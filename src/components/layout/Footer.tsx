@@ -109,10 +109,13 @@ export default function Footer() {
             </a>
             <a
               href={churchInfo.contact.emailLink}
-              className="flex items-center gap-2 hover:text-white"
+              className="flex items-start gap-2 hover:text-white"
             >
-              <Mail className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-              {churchInfo.contact.email}
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
+              {/* The address is a single unbreakable token and the footer
+                  column is only ~200px at lg, so it must be allowed to
+                  break mid-word rather than overflow the column. */}
+              <span className="min-w-0 break-all">{churchInfo.contact.email}</span>
             </a>
           </div>
         </div>

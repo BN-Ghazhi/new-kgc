@@ -194,9 +194,11 @@ export default async function BranchDetailPage({
                   <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                   {branch.phone ?? "Phone to be confirmed"}
                 </p>
-                <p className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                  {branch.email ?? "Email to be confirmed"}
+                <p className="flex items-start gap-2">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  <span className="min-w-0 break-all">
+                    {branch.email ?? "Email to be confirmed"}
+                  </span>
                 </p>
               </div>
 
