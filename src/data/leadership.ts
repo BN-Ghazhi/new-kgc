@@ -4,11 +4,13 @@ import type { Leader } from "@/types";
  * Leadership roster. The Founder and General Overseer's record below is
  * fully verified.
  *
- * No other leader has been verified yet, so no other entries appear here —
- * the Leadership page automatically shows a polished empty state for the
- * "Pastors & Leaders" grid whenever this array has only the General
- * Overseer, and switches to the full roster the moment real entries are
- * added below.
+ * The seven branch pastors that follow have verified NAMES and BRANCH
+ * ASSIGNMENTS (supplied by the church), but their photographs and
+ * biographies are still outstanding — see the note above that block.
+ *
+ * The Leadership page shows a polished empty state for the "Pastors &
+ * Leaders" grid whenever this array holds only the General Overseer, and
+ * switches to the full roster once other entries exist.
  *
  * HOW TO ADD A VERIFIED LEADER LATER
  * -----------------------------------
@@ -85,64 +87,97 @@ Through his apostolic leadership, prophetic ministry and unwavering commitment t
     ],
   },
   /**
-   * ⚠️ PLACEHOLDER LEADERS — REPLACE BEFORE LAUNCH ⚠️
+   * BRANCH PASTORS
    *
-   * The entries below are NOT real people. No names, roles, photos or
-   * biographies have been supplied for anyone other than the General Overseer
-   * above. They exist only so the leadership grid and detail layout can be
-   * reviewed with more than one card present.
+   * Names and branch assignments below were supplied by the church and are
+   * treated as verified — they drive the "Branch Pastor" line on each branch
+   * card and branch detail page via `pastorSlug`/`branchSlug`.
    *
-   * Each carries a generic role label instead of an invented personal name,
-   * and `isPlaceholderBio: true`, which the leadership page renders as a
-   * visible "Profile to be confirmed" notice.
+   * Photographs and biographies have NOT been supplied for these pastors, so
+   * each entry keeps `isPlaceholderBio: true` (the leadership card renders a
+   * visible "Profile to be confirmed" badge) and points at a generic portrait
+   * placeholder. Nothing here is invented: no bio text, no honorific beyond
+   * what was given, no title expansion.
    *
-   * TO REPLACE: overwrite each entry with a verified leader — real name,
-   * position, photo and bio — and set `isPlaceholderBio: false`. Delete any
-   * entry that does not correspond to a real member of the team, or remove
-   * all of them to restore the "More of our team, coming soon" empty state.
+   * TO COMPLETE A PROFILE: add `photo`, a real `bio`/`shortBio`, then set
+   * `isPlaceholderBio: false`. Keep `slug` unchanged so the branch pages
+   * continue to resolve.
    */
   {
-    slug: "placeholder-senior-pastor",
-    name: "[Placeholder] Senior Pastor",
-    position: "Senior Pastor",
+    slug: "rev-matthew-frimpong",
+    name: "Rev. Matthew Frimpong",
+    position: "Branch Pastor",
+    branchSlug: "weija-headquarters",
     photo: "/images/leadership/leader-1.svg",
-    imageAlt: "Placeholder portrait — awaiting a verified photograph",
-    shortBio:
-      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
-    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Rev. Matthew Frimpong",
+    shortBio: "Branch Pastor, Weija Headquarters. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Rev. Matthew Frimpong serves as Branch Pastor of the Weija Headquarters of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
   {
-    slug: "placeholder-assistant-leader",
-    name: "[Placeholder] Assistant Leader",
-    position: "Assistant Leader",
+    slug: "pas-samuel",
+    name: "Pas. Samuel",
+    position: "Branch Pastor",
+    branchSlug: "kasoa-buduburam",
     photo: "/images/leadership/leader-2.svg",
-    imageAlt: "Placeholder portrait — awaiting a verified photograph",
-    shortBio:
-      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
-    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Samuel",
+    shortBio: "Branch Pastor, Kasoa Buduburam Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Pas. Samuel serves as Branch Pastor of the Kasoa Buduburam Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
   {
-    slug: "placeholder-ministry-leader",
-    name: "[Placeholder] Ministry Leader",
-    position: "Ministry Leader",
+    slug: "pas-seth-dumeloameo",
+    name: "Pas. Seth Dumeloameo",
+    position: "Branch Pastor",
+    branchSlug: "kaneshie-mataheko",
     photo: "/images/leadership/leader-3.svg",
-    imageAlt: "Placeholder portrait — awaiting a verified photograph",
-    shortBio:
-      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
-    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Seth Dumeloameo",
+    shortBio: "Branch Pastor, Kaneshie Mataheko Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Pas. Seth Dumeloameo serves as Branch Pastor of the Kaneshie Mataheko Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
   {
-    slug: "placeholder-administrative-leader",
-    name: "[Placeholder] Administrative Leader",
-    position: "Administrative Leader",
+    slug: "pas-george-akuamua",
+    name: "Pas. George Akuamua",
+    position: "Branch Pastor",
+    branchSlug: "osu",
     photo: "/images/leadership/leader-4.svg",
-    imageAlt: "Placeholder portrait — awaiting a verified photograph",
-    shortBio:
-      "[Placeholder] Name, role and biography to be confirmed with church leadership.",
-    bio: "[Placeholder profile — not a real person.] This entry exists so the leadership layout can be reviewed. Replace it with a verified leader's name, position, photograph and biography.",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. George Akuamua",
+    shortBio: "Branch Pastor, Osu Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Pas. George Akuamua serves as Branch Pastor of the Osu Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "pas-praise-opoku",
+    name: "Pas. Praise Opoku",
+    position: "Branch Pastor",
+    branchSlug: "kwabenya",
+    photo: "/images/leadership/leader-5.svg",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Praise Opoku",
+    shortBio: "Branch Pastor, Kwabenya Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Pas. Praise Opoku serves as Branch Pastor of the Kwabenya Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "pas-emmanuel-k-agyin",
+    name: "Pas. Emmanuel K. Agyin",
+    position: "Branch Pastor",
+    branchSlug: "la",
+    photo: "/images/leadership/leader-1.svg",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Emmanuel K. Agyin",
+    shortBio: "Branch Pastor, La Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Pas. Emmanuel K. Agyin serves as Branch Pastor of the La Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
+    isPlaceholderBio: true,
+  },
+  {
+    slug: "proph-patrick-josiah",
+    name: "Proph. Patrick Josiah",
+    position: "Branch Pastor",
+    branchSlug: "nungua",
+    photo: "/images/leadership/leader-2.svg",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Proph. Patrick Josiah",
+    shortBio: "Branch Pastor, Nungua Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Proph. Patrick Josiah serves as Branch Pastor of the Nungua Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
 ];

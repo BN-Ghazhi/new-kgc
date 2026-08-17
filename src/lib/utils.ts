@@ -78,13 +78,26 @@ export function getMapEmbedUrl(query: string, zoom = 14) {
 }
 
 /**
- * Best available location query for a branch: its verified street address
- * if one exists, otherwise its area/city/region — an approximate area,
- * since no exact street address has been verified for that branch yet.
+ * Best available location query for a branch, most precise first:
+ *
+ * 1. Verified coordinates — taken from the branch's official Google Maps
+ *    listing, so the embed pins the building itself rather than relying on
+ *    Google to geocode a place name.
+ * 2. A verified street address.
+ * 3. Its area/city/region — an approximate area, used only while neither of
+ *    the above has been supplied for that branch.
  */
 export function getBranchMapQuery(branch: Branch) {
+  if (branch.latitude !== undefined && branch.longitude !== undefined) {
+    return `${branch.latitude},${branch.longitude}`;
+  }
   if (branch.address) {
     return /ghana/i.test(branch.address) ? branch.address : `${branch.address}, Ghana`;
   }
   return `${branch.area}, ${branch.city}, ${branch.region}, Ghana`;
+}
+
+/** True when a branch has verified coordinates, so its map is exact. */
+export function hasExactLocation(branch: Branch) {
+  return branch.latitude !== undefined && branch.longitude !== undefined;
 }

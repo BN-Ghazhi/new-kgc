@@ -9,8 +9,14 @@ import EmptyState from "@/components/ui/EmptyState";
 import ServiceSchedule from "@/components/ui/ServiceSchedule";
 import EventCard from "@/components/cards/EventCard";
 import { branches } from "@/data/branches";
+import { leadership } from "@/data/leadership";
 import { events } from "@/data/events";
-import { getLeaderBySlug, getBranchMapQuery, getMapEmbedUrl } from "@/lib/utils";
+import {
+  getLeaderBySlug,
+  getBranchMapQuery,
+  getMapEmbedUrl,
+  hasExactLocation,
+} from "@/lib/utils";
 import { branchSchema } from "@/lib/structuredData";
 import Reveal from "@/components/ui/Reveal";
 
@@ -42,6 +48,15 @@ export default async function BranchDetailPage({
   if (!branch) notFound();
 
   const pastor = getLeaderBySlug(branch.pastorSlug);
+  // The resident Branch Pastor assigned to this branch, where that is someone
+  // other than the leader already named above (at the headquarters, `pastor`
+  // is the Founder and General Overseer).
+  const residentPastor = leadership.find(
+    (l) =>
+      l.branchSlug === branch.slug &&
+      l.position === "Branch Pastor" &&
+      l.slug !== branch.pastorSlug
+  );
   const branchEvents = events.filter((e) => e.venue === branch.name).slice(0, 3);
 
   return (
@@ -126,6 +141,15 @@ export default async function BranchDetailPage({
                       contact us
                     </Link>{" "}
                     in the meantime.
+                  </p>
+                )}
+                {/* At the headquarters the section above names the Founder and
+                    General Overseer, so the resident branch pastor is stated
+                    separately rather than being displaced by him. */}
+                {branch.isHeadquarters && residentPastor && (
+                  <p className="mt-4 text-base text-text-muted">
+                    <span className="font-medium text-text-dark">Branch Pastor:</span>{" "}
+                    {residentPastor.name}
                   </p>
                 )}
               </div>
@@ -226,14 +250,22 @@ export default async function BranchDetailPage({
             <div className="overflow-hidden rounded-card border border-grey-light">
               <iframe
                 title={`Map of ${branch.displayName}`}
-                src={getMapEmbedUrl(getBranchMapQuery(branch), branch.address ? 15 : 13)}
+                src={getMapEmbedUrl(
+                  getBranchMapQuery(branch),
+                  // Exact coordinates or a verified street address both justify
+                  // a close zoom; an area-only query does not.
+                  hasExactLocation(branch) || branch.address ? 16 : 13
+                )}
                 className="aspect-square w-full rounded-card"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            {!branch.address && (
+            {/* The caveat is only true when the map is an area approximation.
+                Branches with verified coordinates are pinned exactly, even
+                though a postal street address hasn't been supplied. */}
+            {!branch.address && !hasExactLocation(branch) && (
               <p className="mt-2 text-xs text-text-muted">
                 An exact street address hasn&apos;t been verified for this
                 branch yet — map centred on {branch.area}, {branch.city}.

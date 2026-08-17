@@ -104,6 +104,17 @@ export function branchSchema(branch: Branch) {
       ...(branch.address ? { streetAddress: branch.address } : {}),
     },
     ...(branch.googleMaps ? { hasMap: branch.googleMaps } : {}),
+    // Emitted only for branches whose coordinates came from their official
+    // Google Maps listing — never approximated from an area name.
+    ...(branch.latitude !== undefined && branch.longitude !== undefined
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: branch.latitude,
+            longitude: branch.longitude,
+          },
+        }
+      : {}),
     ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
   };
 }

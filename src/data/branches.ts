@@ -5,28 +5,26 @@ import { churchInfo } from "./site";
  * OFFICIAL BRANCH DIRECTORY for Kingdom Grace Chapel.
  *
  * Verified for every branch: name, display name, area, city, region,
- * headquarters status, and Google Maps link (where supplied).
+ * headquarters status, branch pastor, and Google Maps link (where
+ * supplied).
  *
- * NOT invented for branches other than the headquarters: pastor,
- * service times, phone, email, street address, description, and
- * photography. These stay as `null` / empty / clearly labelled
- * placeholders until the church supplies verified details — the UI
- * renders "to be confirmed" copy for these rather than guessing.
+ * NOT invented for branches other than the headquarters: service times,
+ * phone, email, street address, description, and photography. These stay
+ * as `null` / empty / clearly labelled placeholders until the church
+ * supplies verified details — the UI renders "to be confirmed" copy for
+ * these rather than guessing.
  *
  * BRANCH PASTORS
  * --------------
- * Every branch is led by a resident branch pastor — this is confirmed.
- * What is NOT yet confirmed is each pastor's NAME, so `pastorSlug` stays
- * absent for the non-headquarters branches rather than pointing at an
- * invented person. The UI states the role either way ("Branch Pastor —
- * name to be confirmed"), so the position is never implied to be vacant.
- *
- * To complete a branch: add its pastor to `data/leadership.ts` as a
- * verified leader with `position: "Branch Pastor"`, then set this
- * branch's `pastorSlug` to that leader's slug.
+ * Every branch is led by a resident branch pastor, and each pastor's name
+ * has now been supplied by the church, so every branch carries a
+ * `pastorSlug` pointing at its leader in `data/leadership.ts`. Their
+ * photographs and biographies are still outstanding — those entries are
+ * flagged `isPlaceholderBio: true` there, not here.
  *
  * The headquarters is led by the Founder and General Overseer,
- * Bishop-Elect Dr. Seth Nana Opoku.
+ * Bishop-Elect Dr. Seth Nana Opoku, with Rev. Matthew Frimpong as its
+ * resident branch pastor.
  */
 export const branches: Branch[] = [
   {
@@ -65,6 +63,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "pas-george-akuamua",
     serviceTimes: [
       {
         id: "osu-sunday-grace-touch",
@@ -87,10 +86,13 @@ export const branches: Branch[] = [
         sortOrder: 3,
       },
     ],
-    googleMaps: "https://maps.app.goo.gl/B1AqoMDy14zgj2Du7",
+    googleMaps:
+      "https://maps.app.goo.gl/xp6asxqiDW3rjgSc9",
     image: "/images/branches/branch-2.svg",
     gallery: ["/images/branches/branch-2.svg"],
-    mapEmbedPlaceholder: true,
+    mapEmbedPlaceholder: false,
+    latitude: 5.5553363,
+    longitude: -0.1829524,
   },
   {
     id: "kaneshie-mataheko",
@@ -105,6 +107,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "pas-seth-dumeloameo",
     serviceTimes: [
       {
         id: "kaneshie-sunday-grace-touch",
@@ -145,6 +148,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "pas-praise-opoku",
     serviceTimes: [
       {
         id: "kwabenya-sunday-grace-touch",
@@ -186,6 +190,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "pas-emmanuel-k-agyin",
     serviceTimes: [
       {
         id: "la-sunday-grace-touch",
@@ -226,6 +231,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "proph-patrick-josiah",
     serviceTimes: [
       {
         id: "nungua-sunday-grace-touch",
@@ -248,10 +254,13 @@ export const branches: Branch[] = [
         sortOrder: 5,
       },
     ],
-    googleMaps: "https://maps.app.goo.gl/UukHEsgR53nJPNLh7",
+    googleMaps:
+      "https://maps.app.goo.gl/6gSDGx89D3eABaPx8",
     image: "/images/branches/branch-2.svg",
     gallery: ["/images/branches/branch-2.svg"],
-    mapEmbedPlaceholder: true,
+    mapEmbedPlaceholder: false,
+    latitude: 5.5923619,
+    longitude: -0.0837636,
   },
   {
     id: "kasoa-buduburam",
@@ -266,6 +275,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
+    pastorSlug: "pas-samuel",
     serviceTimes: [
       {
         id: "kasoa-sunday-grace-touch",
@@ -288,10 +298,13 @@ export const branches: Branch[] = [
         sortOrder: 5,
       },
     ],
-    googleMaps: "https://maps.app.goo.gl/EfSNcbSiE3fNCj6b9",
+    googleMaps:
+      "https://maps.app.goo.gl/hxohB1dmTu4jNNUn7",
     image: "/images/branches/branch-3.svg",
     gallery: ["/images/branches/branch-3.svg"],
-    mapEmbedPlaceholder: true,
+    mapEmbedPlaceholder: false,
+    latitude: 5.4974199,
+    longitude: -0.4803116,
   },
 ];
 
