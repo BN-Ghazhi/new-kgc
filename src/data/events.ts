@@ -27,20 +27,21 @@ import { churchInfo } from "@/data/site";
  * been verified. Do not invent any of these fields.
  */
 /**
- * ⚠️ PLACEHOLDER CONTENT — REPLACE BEFORE LAUNCH ⚠️
+ * ⚠️ PARTIALLY CONFIRMED CONTENT — REPLACE THE PLACEHOLDERS BEFORE LAUNCH ⚠️
  *
- * Greater Grace is a REAL annual convention held each October, but its exact
- * dates, times and venue have NOT been confirmed. The `startDate` below is a
- * PLACEHOLDER guess at an October window purely so the event renders; do not
- * publish it as-is.
+ * Greater Grace is a REAL annual convention. Confirmed: it is held each
+ * October, and it takes place at the Weija headquarters. Still NOT confirmed:
+ * the exact dates within October and the daily times. The `startDate` below is
+ * a PLACEHOLDER guess at an October window purely so the event renders — do
+ * not publish those dates as-is.
  *
  * The recurring services (Sunday, Monday, Tuesday, Friday) are already listed
  * as verified `serviceTimes` in site.ts and are intentionally NOT duplicated
  * here — this array is for dated events only.
  *
- * TO REPLACE: confirm Greater Grace's dates, daily times, venue and guest
- * ministers with leadership, then remove the `[Placeholder]` markers. Delete
- * any entry that is not a confirmed event.
+ * TO COMPLETE: confirm Greater Grace's exact dates, daily times and guest
+ * ministers with leadership, then remove the remaining `[Placeholder]`
+ * markers. Delete any entry that is not a confirmed event.
  */
 export const events: ChurchEvent[] = [
   {
@@ -51,12 +52,13 @@ export const events: ChurchEvent[] = [
     startDate: "2026-10-14",
     endDate: "2026-10-18",
     time: "[Placeholder — confirm daily times]",
-    // Was the headquarters name, which contradicted the note above stating
-    // the venue is unconfirmed. Marked as a placeholder like `time`, so the
-    // UI never presents an assumed location as settled.
-    venue: "[Placeholder — confirm venue]",
+    // Confirmed: the convention is always held at the Weija headquarters.
+    // `branchSlug` is what ties the event to that branch's page; `venue` is
+    // free display text, so it uses the visitor-facing headquarters name.
+    venue: "Kingdom Grace Chapel — Weija Headquarters",
+    branchSlug: "weija-headquarters",
     description:
-      "[Placeholder description — dates, times and venue are NOT yet confirmed.] Greater Grace is our annual convention, held each October. Believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead.",
+      "[Placeholder dates and times — not yet confirmed.] Greater Grace is our annual convention, held each October at our Weija headquarters. Believers come from our branches to worship together, to sit under the Word, and to seek God for the season ahead.",
     speaker: churchInfo.generalOverseer.name,
     category: "Conference",
   },

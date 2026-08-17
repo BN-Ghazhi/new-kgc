@@ -57,7 +57,11 @@ export default async function BranchDetailPage({
       l.position === "Branch Pastor" &&
       l.slug !== branch.pastorSlug
   );
-  const branchEvents = events.filter((e) => e.venue === branch.name).slice(0, 3);
+  // Matched on `branchSlug` rather than the free-text `venue`, so the venue
+  // can read naturally for visitors without breaking this association.
+  const branchEvents = events
+    .filter((e) => e.branchSlug === branch.slug || e.venue === branch.name)
+    .slice(0, 3);
 
   return (
     <>

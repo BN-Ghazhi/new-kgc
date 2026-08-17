@@ -32,21 +32,32 @@ const stats = [
 export default function WelcomeMessageSection() {
   return (
     <section className="surface-soft py-20 sm:py-28">
-      <div className="container-app grid gap-12 lg:grid-cols-[280px_1fr_220px] lg:items-center">
+      <div className="container-app grid gap-12 lg:grid-cols-[376px_1fr_220px] lg:items-center">
         {/* The portrait is offset against a gold frame rather than floating
             on the background, which gives it weight and ties it to the
-            crest's gilding. */}
-        <div className="relative mx-auto w-full max-w-xs">
+            crest's gilding.
+
+            The frame is drawn 1rem down-and-left of the photo. At `lg`, where
+            the portrait is the first column, the wrapper is inset by that same
+            1rem so the frame's edge — the leftmost thing the eye sees — lines
+            up with the container gutter, matching every other section. Without
+            it the frame hangs into the gutter and the section reads as
+            mis-padded. Below `lg` the portrait is centred above the text, so
+            it keeps `mx-auto` and no inset. */}
+        <div className="relative mx-auto w-full max-w-xs lg:ml-4 lg:mr-0 lg:max-w-none">
           <div
             aria-hidden
             className="absolute -bottom-4 -left-4 hidden h-full w-full rounded-card border border-secondary/45 sm:block"
           />
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card bg-primary shadow-lg sm:aspect-[3/4] lg:aspect-[2/3]">
+          {/* The source portrait is 4:5. The frame stays close to that ratio
+              so the larger render gains size without cropping the subject
+              tighter than the photograph allows. */}
+          <div className="relative aspect-4/5 w-full overflow-hidden rounded-card bg-primary shadow-lg lg:aspect-3/4">
             <Image
               src={generalOverseer.photo}
               alt={generalOverseer.imageAlt ?? `Portrait of ${generalOverseer.name}`}
               fill
-              sizes="(min-width: 1024px) 280px, 320px"
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 320px, 100vw"
               className="object-cover object-top"
             />
           </div>

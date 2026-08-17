@@ -60,6 +60,8 @@ export interface ChurchInfo {
     /** When the convention runs, e.g. "Every October". Month-level only until
      *  specific dates are verified. */
     monthLabel: string;
+    /** Where the convention is held — verified as the Weija headquarters. */
+    venueLabel: string;
     /** Rendered as separate paragraphs, in order. */
     paragraphs: string[];
     /** Short pull-quote shown beneath the body copy. */
@@ -216,7 +218,14 @@ export interface ChurchEvent {
   startDate: string; // ISO
   endDate?: string; // ISO
   time: string; // placeholder-friendly display string
+  /** Free display text for the location, shown to visitors. */
   venue: string;
+  /**
+   * Slug of the branch hosting this event, when it is held at one of our
+   * branches. This — not `venue` — is what links the event to that branch's
+   * page, so `venue` stays free-form display copy.
+   */
+  branchSlug?: string;
   description: string;
   speaker?: string;
   registrationLinkPlaceholder?: string;

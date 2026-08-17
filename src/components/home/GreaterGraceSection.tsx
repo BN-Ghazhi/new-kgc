@@ -4,8 +4,16 @@ import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { churchInfo } from "@/data/site";
 
 export default function GreaterGraceSection() {
-  const { eyebrow, title, monthLabel, paragraphs, highlight, image, imageAlt } =
-    churchInfo.greaterGrace;
+  const {
+    eyebrow,
+    title,
+    monthLabel,
+    venueLabel,
+    paragraphs,
+    highlight,
+    image,
+    imageAlt,
+  } = churchInfo.greaterGrace;
 
   return (
     /**
@@ -43,13 +51,12 @@ export default function GreaterGraceSection() {
               <CalendarDays className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
               <span className="font-semibold text-white">{monthLabel}</span>
             </span>
-            {/* The convention venue is still unconfirmed (see
-                `greaterGrace` in data/site.ts). Previously this printed the
-                headquarters address beside a map pin, which read as a
-                settled location rather than an assumption. */}
+            {/* The venue IS confirmed — the convention is always held at the
+                Weija headquarters. Only the exact dates within October remain
+                unannounced, which `monthLabel` above already conveys. */}
             <span className="flex items-center gap-2">
               <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-              Venue to be announced
+              <span>{venueLabel}</span>
             </span>
           </div>
 

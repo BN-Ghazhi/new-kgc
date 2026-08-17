@@ -52,6 +52,8 @@ export const churchInfo: ChurchInfo = {
     title: "Greater Grace",
     // Verified: Greater Grace is an annual gathering held in October.
     monthLabel: "Every October",
+    // Verified: the convention is always hosted at the Weija headquarters.
+    venueLabel: "Weija Headquarters",
     paragraphs: [
       // Note on scope: "from our branches" rather than "from our branches
       // across Ghana" — the verified directory covers Greater Accra and
@@ -61,14 +63,11 @@ export const churchInfo: ChurchInfo = {
       "Whether you have belonged to this church for decades or are visiting for the very first time, there is a place for you at Greater Grace. Come expecting God to move. The God who has sustained this ministry for more than three decades is the same God who meets us each October.",
     ],
     highlight:
-      "Greater Grace returns this October. Dates, venue and the full programme will be announced soon.",
-    // TODO: Confirm with church leadership before launch — exact dates, daily
-    // times, venue, guest ministers, and dedicated convention artwork. Only
-    // `monthLabel` (October) has been verified, so no specific date is shown.
-    //
-    // The venue is deliberately NOT stated in the homepage section: it is
-    // listed as unconfirmed in `data/events.ts`, so printing the
-    // headquarters address there would have presented a guess as fact.
+      "Greater Grace returns this October at our Weija headquarters. Exact dates and the full programme will be announced soon.",
+    // TODO: Confirm with church leadership before launch — exact dates within
+    // October, daily times, guest ministers, and dedicated convention artwork.
+    // Verified so far: the month (October) and the venue (Weija headquarters),
+    // both of which are shown; no specific date is shown.
     image: "/images/hero/hero-1.jpg",
     imageAlt:
       "Kingdom Grace Chapel congregation gathered in worship at the Greater Grace convention",
