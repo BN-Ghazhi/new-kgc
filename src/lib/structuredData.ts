@@ -46,6 +46,9 @@ export function eventSchema(event: ChurchEvent) {
     ...(event.datePrecision === "month"
       ? {}
       : { endDate: event.endDate ?? event.startDate }),
+    // Absolute URLs, as schema.org requires. Google uses these for Event rich
+    // results, so the lead image and any gallery photographs are all listed.
+    image: [event.image, ...(event.gallery ?? [])].map((src) => `${siteUrl}${src}`),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import FilterSelect from "@/components/ui/FilterSelect";
 import EventCard from "@/components/cards/EventCard";
@@ -42,7 +43,19 @@ export default function EventsListingClient() {
                   Featured Event
                 </p>
                 <h2 className="mt-2 font-display text-3xl">{featured.title}</h2>
-                <p className="mt-3 text-white/80">{featured.description}</p>
+                {/* The featured block previously carried no photograph at all,
+                    so the events page showed the convention without an image
+                    even once real photography existed. */}
+                <div className="relative mt-5 aspect-[3/2] overflow-hidden rounded-card bg-primary-dark">
+                  <Image
+                    src={featured.image}
+                    alt={`${featured.title} photograph`}
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="mt-5 text-white/80">{featured.description}</p>
                 <a
                   href={`/events/${featured.slug}`}
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary-dark hover:bg-secondary-light"

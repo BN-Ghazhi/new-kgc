@@ -16,6 +16,7 @@ import {
   getBranchMapQuery,
   getMapEmbedUrl,
   hasExactLocation,
+  hasPlaceholderImage,
 } from "@/lib/utils";
 import { branchSchema } from "@/lib/structuredData";
 import Reveal from "@/components/ui/Reveal";
@@ -46,6 +47,13 @@ export default async function BranchDetailPage({
   const { slug } = await params;
   const branch = branches.find((b) => b.slug === slug);
   if (!branch) notFound();
+
+  // A verified photograph rather than one of the generic placeholder graphics.
+  const hasRealPhoto = !hasPlaceholderImage(branch);
+  // Every branch's gallery currently holds only its own hero image, which the
+  // banner already shows — so drop it and let the section disappear rather
+  // than printing the same photograph twice under a "Branch Photos" heading.
+  const galleryImages = branch.gallery.filter((img) => img !== branch.image);
 
   const pastor = getLeaderBySlug(branch.pastorSlug);
   // The resident Branch Pastor assigned to this branch, where that is someone
@@ -78,19 +86,30 @@ export default async function BranchDetailPage({
           { label: "Branches", href: "/branches" },
           { label: branch.displayName },
         ]}
+        /* Real photography becomes the banner backdrop. The generic
+           `branch-*.svg` placeholders are flat graphics that look wrong
+           stretched behind text, so those branches keep the plain gradient
+           hero and show the placeholder in the body instead. */
+        image={hasRealPhoto ? branch.image : undefined}
       />
 
       <Reveal as="section" className="py-20 sm:py-28">
         <div className="container-app grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="relative aspect-video overflow-hidden rounded-card bg-primary">
-              <Image src={branch.image} alt={`${branch.displayName} building`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
-            </div>
-            <p className="mt-2 text-xs text-text-muted">
-              Branch photo placeholder — replace once real photography is supplied.
-            </p>
+            {/* Shown only when the hero isn't already carrying the photo, so
+                the same image never appears twice on the page. */}
+            {!hasRealPhoto && (
+              <>
+                <div className="relative aspect-video overflow-hidden rounded-card bg-primary">
+                  <Image src={branch.image} alt={`${branch.displayName} building`} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
+                </div>
+                <p className="mt-2 text-xs text-text-muted">
+                  Branch photo placeholder — replace once real photography is supplied.
+                </p>
+              </>
+            )}
 
-            <div className="mt-10 space-y-10">
+            <div className={hasRealPhoto ? "space-y-10" : "mt-10 space-y-10"}>
               {branch.isHeadquarters && (
                 <div className="flex items-center gap-3 rounded-card border border-secondary/30 bg-secondary/10 px-5 py-4">
                   <ShieldCheck className="h-5 w-5 shrink-0 text-secondary" aria-hidden />
@@ -195,12 +214,12 @@ export default async function BranchDetailPage({
                 )}
               </div>
 
-              {branch.gallery.length > 0 && (
+              {galleryImages.length > 0 && (
                 <div>
                   <SectionHeading eyebrow="Gallery" title="Branch Photos" />
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {branch.gallery.map((img, i) => (
-                      <div key={i} className="relative aspect-square overflow-hidden rounded-card bg-primary">
+                    {galleryImages.map((img, i) => (
+                      <div key={img} className="relative aspect-square overflow-hidden rounded-card bg-primary">
                         <Image src={img} alt={`${branch.displayName} photo ${i + 1}`} fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
                       </div>
                     ))}

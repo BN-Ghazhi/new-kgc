@@ -90,12 +90,15 @@ export const churchInfo: ChurchInfo = {
     highlight:
       "Greater Grace returns this October at our Weija headquarters. Exact dates and the full programme will be announced soon.",
     // TODO: Confirm with church leadership before launch — exact dates within
-    // October, daily times, guest ministers, and dedicated convention artwork.
-    // Verified so far: the month (October) and the venue (Weija headquarters),
-    // both of which are shown; no specific date is shown.
-    image: "/images/hero/hero-1.jpg",
+    // October, daily times and guest ministers. Verified so far: the month
+    // (October) and the venue (Weija headquarters), both of which are shown;
+    // no specific date is shown.
+    //
+    // Real convention photography supplied by the church, replacing the
+    // generic hero image this section previously borrowed.
+    image: "/images/events/greater-grace-celebration.jpg",
     imageAlt:
-      "Kingdom Grace Chapel congregation gathered in worship at the Greater Grace convention",
+      "Members of Kingdom Grace Chapel in traditional Ghanaian dress dancing in celebration at the Greater Grace convention",
   },
   logo: "/images/kingdom-grace-chapel-logo.png",
   country: "Ghana",

@@ -214,7 +214,13 @@ export type EventCategory =
 export interface ChurchEvent {
   slug: string;
   title: string;
+  /** Lead image, used on cards, the hero and social previews. */
   image: string;
+  /**
+   * Additional photographs from the event, shown as a gallery on its detail
+   * page. Omit or leave empty when no photography has been supplied.
+   */
+  gallery?: string[];
   startDate: string; // ISO
   endDate?: string; // ISO
   /**

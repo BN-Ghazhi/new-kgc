@@ -47,7 +47,12 @@ export const events: ChurchEvent[] = [
   {
     slug: "greater-grace-convention",
     title: "Greater Grace Convention",
-    image: "/images/events/event-1.svg",
+    // Real photography from the convention, supplied by the church.
+    image: "/images/events/greater-grace-congregation.jpg",
+    gallery: [
+      "/images/events/greater-grace-sanctuary.jpg",
+      "/images/events/greater-grace-celebration.jpg",
+    ],
     /**
      * Only the MONTH is verified, so this is the 1st of October purely to give
      * the event a sortable position — `datePrecision: "month"` stops the UI

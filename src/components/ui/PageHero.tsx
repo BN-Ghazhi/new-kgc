@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
 interface PageHeroProps {
@@ -5,6 +6,13 @@ interface PageHeroProps {
   title: string;
   description?: string;
   breadcrumb: { label: string; href?: string }[];
+  /**
+   * Optional background photograph. When supplied the hero renders the image
+   * full-bleed behind the copy, under a gradient scrim that keeps the text
+   * legible. Omit it and the hero keeps its plain `.surface-deep` gradient —
+   * every page that doesn't pass an image is unaffected.
+   */
+  image?: string;
 }
 
 export default function PageHero({
@@ -12,15 +20,52 @@ export default function PageHero({
   title,
   description,
   breadcrumb,
+  image,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden surface-deep py-16 text-white sm:py-20">
-      {/* Soft gold bloom in the upper right — gives each page header a
-          graphic identity without needing a photograph on every route. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-secondary/15 blur-3xl"
-      />
+    <section
+      className={[
+        "relative overflow-hidden py-16 text-white sm:py-20",
+        // The brand gradient is the backdrop only when there is no photograph;
+        // with one it would sit on top of the image and mute it.
+        image ? "bg-primary-dark" : "surface-deep",
+        // A touch more height with a photo, so the image reads as a banner
+        // rather than a thin strip behind the text.
+        image ? "sm:py-28" : "",
+      ].join(" ")}
+    >
+      {image ? (
+        <div aria-hidden className="absolute inset-0">
+          {/* Decorative: the <h1> below already names the branch, so an alt
+              here would just repeat it to screen readers. */}
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover"
+          />
+          {/*
+            Two-part scrim, matching the homepage hero's treatment:
+            · a left-to-right wash so the copy sits on deep plum while the
+              right of the frame stays open and the photo remains visible;
+            · a lighter bottom-up pass that anchors the text block and blends
+              the banner into the section below it.
+            Both are tinted with the brand plum rather than neutral black, so
+            the photograph reads as part of the palette.
+          */}
+          <div className="absolute inset-0 bg-linear-to-r from-primary-dark/95 via-primary-dark/70 to-primary-dark/15" />
+          <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/40" />
+        </div>
+      ) : (
+        /* Soft gold bloom in the upper right — gives each page header a
+           graphic identity without needing a photograph on every route. */
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-secondary/15 blur-3xl"
+        />
+      )}
       <div className="container-app relative">
         <div className="animate-fade-in [&_a]:text-white/60 [&_a:hover]:text-white [&_span]:text-white">
           <Breadcrumb items={breadcrumb} />
@@ -41,6 +86,9 @@ export default function PageHero({
           )}
         </div>
       </div>
+      {/* Hairline gold rule caps the banner when it carries a photograph, so
+          it reads as a deliberate masthead rather than a cropped image. */}
+      {image && <div aria-hidden className="rule-gold absolute inset-x-0 bottom-0 h-px" />}
     </section>
   );
 }

@@ -133,8 +133,9 @@ export const branches: Branch[] = [
       },
     ],
     googleMaps: "https://maps.app.goo.gl/SXUYLt6vSvK53VFr8",
-    image: "/images/branches/branch-3.svg",
-    gallery: ["/images/branches/branch-3.svg"],
+    // Real photograph of the branch building, supplied by the church.
+    image: "/images/branches/kaneshie-mataheko-branch.png",
+    gallery: ["/images/branches/kaneshie-mataheko-branch.png"],
     mapEmbedPlaceholder: true,
   },
   {
@@ -215,10 +216,12 @@ export const branches: Branch[] = [
         sortOrder: 5,
       },
     ],
-    googleMaps: "https://maps.app.goo.gl/ojBY8AdDKebwnFy36",
+    googleMaps: "https://maps.app.goo.gl/7rXuSbZg76K8hukh9",
     image: "/images/branches/branch-1.svg",
     gallery: ["/images/branches/branch-1.svg"],
-    mapEmbedPlaceholder: true,
+    mapEmbedPlaceholder: false,
+    latitude: 5.5707795,
+    longitude: -0.1554774,
   },
   {
     id: "nungua",
@@ -258,8 +261,9 @@ export const branches: Branch[] = [
     ],
     googleMaps:
       "https://maps.app.goo.gl/6gSDGx89D3eABaPx8",
-    image: "/images/branches/branch-2.svg",
-    gallery: ["/images/branches/branch-2.svg"],
+    // Real photograph of the branch building, supplied by the church.
+    image: "/images/branches/nungua-branch.png",
+    gallery: ["/images/branches/nungua-branch.png"],
     mapEmbedPlaceholder: false,
     latitude: 5.5923619,
     longitude: -0.0837636,
@@ -277,7 +281,7 @@ export const branches: Branch[] = [
     isPlaceholderAddress: true,
     phone: null,
     email: null,
-    pastorSlug: "pas-samuel",
+    pastorSlug: "pas-samuel-asafo",
     serviceTimes: [
       {
         id: "kasoa-sunday-grace-touch",
@@ -302,8 +306,9 @@ export const branches: Branch[] = [
     ],
     googleMaps:
       "https://maps.app.goo.gl/hxohB1dmTu4jNNUn7",
-    image: "/images/branches/branch-3.svg",
-    gallery: ["/images/branches/branch-3.svg"],
+    // Real photograph of the branch building, supplied by the church.
+    image: "/images/branches/kasoa-buduburam-branch.png",
+    gallery: ["/images/branches/kasoa-buduburam-branch.png"],
     mapEmbedPlaceholder: false,
     latitude: 5.4974199,
     longitude: -0.4803116,

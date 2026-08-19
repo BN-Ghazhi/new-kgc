@@ -121,14 +121,14 @@ Through his apostolic leadership, prophetic ministry and unwavering commitment t
     isPlaceholderBio: true,
   },
   {
-    slug: "pas-samuel",
-    name: "Pas. Samuel",
+    slug: "pas-samuel-asafo",
+    name: "Pas. Samuel Asafo",
     position: "Branch Pastor",
     branchSlug: "kasoa-buduburam",
     photo: "/images/leadership/leader-2.svg",
-    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Samuel",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Pas. Samuel Asafo",
     shortBio: "Branch Pastor, Kasoa Buduburam Branch. Full profile to be confirmed.",
-    bio: "Profile to be confirmed. Pas. Samuel serves as Branch Pastor of the Kasoa Buduburam Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
+    bio: "Profile to be confirmed. Pas. Samuel Asafo serves as Branch Pastor of the Kasoa Buduburam Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
   {

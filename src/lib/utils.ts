@@ -116,6 +116,16 @@ export function getBranchMapQuery(branch: Branch) {
   return `${branch.area}, ${branch.city}, ${branch.region}, Ghana`;
 }
 
+/**
+ * True when a branch still uses one of the generic `branch-*.svg` placeholder
+ * graphics rather than a real photograph of the building. Drives the "photo
+ * placeholder" caption, so branches with real photography don't carry a
+ * caption calling their own photo a placeholder.
+ */
+export function hasPlaceholderImage(branch: Branch) {
+  return /\/branch-\d+\.svg$/.test(branch.image);
+}
+
 /** True when a branch has verified coordinates, so its map is exact. */
 export function hasExactLocation(branch: Branch) {
   return branch.latitude !== undefined && branch.longitude !== undefined;

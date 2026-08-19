@@ -98,6 +98,28 @@ export default async function EventDetailPage({
                 </div>
               )}
             </dl>
+
+            {event.gallery && event.gallery.length > 0 && (
+              <div className="mt-12">
+                <SectionHeading eyebrow="Gallery" title="Photographs" />
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {event.gallery.map((img, i) => (
+                    <div
+                      key={img}
+                      className="relative aspect-[3/2] overflow-hidden rounded-card bg-primary"
+                    >
+                      <Image
+                        src={img}
+                        alt={`${event.title} photograph ${i + 2}`}
+                        fill
+                        sizes="(min-width: 640px) 45vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <aside className="rounded-card border border-grey-light bg-white p-6">
