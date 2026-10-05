@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, Navigation } from "lucide-react";
+import { MapPin, Phone, Mail, Navigation, MessageCircle } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import SocialLinks from "@/components/layout/SocialLinks";
@@ -59,6 +59,15 @@ export default function ContactPage() {
                 >
                   <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                   {churchInfo.contact.phone}
+                </a>
+                <a
+                  href={churchInfo.contact.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  WhatsApp: {churchInfo.contact.whatsapp}
                 </a>
                 <a
                   href={churchInfo.contact.emailLink}

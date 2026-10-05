@@ -142,8 +142,9 @@ export const churchInfo: ChurchInfo = {
     email: "kingdomgracec@gmail.com",
     emailLink: "mailto:kingdomgracec@gmail.com",
     gpsCode: "GJ 038-8360",
-    // WhatsApp has not been verified as a distinct contact channel yet.
-    whatsappPlaceholder: "+233 [Placeholder WhatsApp Number]",
+    // Same line as the main phone number (0244634135).
+    whatsapp: "+233 24 463 4135",
+    whatsappLink: "https://wa.me/233244634135",
   },
   social: [
     {

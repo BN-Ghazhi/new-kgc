@@ -4,7 +4,7 @@ import { churchInfo } from "@/data/site";
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${churchInfo.contact.whatsappPlaceholder.replace(/[^\d]/g, "")}`}
+      href={churchInfo.contact.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

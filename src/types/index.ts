@@ -92,8 +92,9 @@ export interface ChurchInfo {
     email: string;
     emailLink: string;
     gpsCode: string;
-    /** WhatsApp number has not yet been verified as distinct from the main phone line. */
-    whatsappPlaceholder: string;
+    whatsapp: string;
+    /** wa.me link: international format, digits only, no leading 0 or +. */
+    whatsappLink: string;
   };
   social: SocialLink[];
   serviceTimes: ServiceTime[];
