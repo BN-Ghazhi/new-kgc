@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
-:root {
+/* Declared as literals inside `@theme` (not as `:root` vars aliased through
+   `@theme inline`) so Tailwind can see the actual colours. That lets it emit
+   static fallbacks for opacity modifiers like `bg-primary/20` and
+   `from-primary-dark/85`. Safari 15 (iOS 15, the ceiling for iPhone 6s/7)
+   has no color-mix(), and with var()-only colours those utilities degrade to
+   fully opaque — or, for gradient stops, to transparent. `static` keeps every
+   token emitted on :root so plain CSS can still use var(--color-*). */
+@theme static {
   /* Core brand palette — edit here to re-theme the entire site.
      Built from the chapel crest: magenta #9e005d, gold #fcf281 and
      crimson #d72e28.
@@ -34,38 +41,15 @@
   --color-text-dark: #281a22;
   --color-text-muted: #785e6d;
 
-  --font-display: var(--font-poppins);
-  --font-body: var(--font-poppins);
-
   /* Shared corner scale — softly rounded rather than pill-shaped, so the
-     design reads as refined without losing its editorial structure.
-     Declared here as literals: `@theme inline` only aliases these names,
-     so a value defined solely inside that block would resolve to itself. */
+     design reads as refined without losing its editorial structure. */
   --radius-card: 14px;
   --radius-control: 10px;
 }
 
 @theme inline {
-  --color-primary: var(--color-primary);
-  --color-primary-dark: var(--color-primary-dark);
-  --color-primary-mid: var(--color-primary-mid);
-  --color-primary-light: var(--color-primary-light);
-  --color-secondary: var(--color-secondary);
-  --color-secondary-light: var(--color-secondary-light);
-  --color-accent: var(--color-accent);
-  --color-accent-light: var(--color-accent-light);
-  --color-background: var(--color-background);
-  --color-background-soft: var(--color-background-soft);
-  --color-purple-deep: var(--color-purple-deep);
-  --color-grey-light: var(--color-grey-light);
-  --color-text-dark: var(--color-text-dark);
-  --color-text-muted: var(--color-text-muted);
-
   --font-display: var(--font-poppins);
   --font-body: var(--font-poppins);
-
-  --radius-card: var(--radius-card);
-  --radius-control: var(--radius-control);
 }
 
 /* ==========================================================================
@@ -254,14 +238,14 @@
   background: linear-gradient(
     to right,
     var(--color-secondary),
-    color-mix(in srgb, var(--color-secondary) 20%, transparent)
+    #dfb52a33
   );
 }
 
 .eyebrow-rule.justify-center::before {
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--color-secondary) 20%, transparent),
+    #dfb52a33,
     var(--color-secondary)
   );
 }
@@ -278,41 +262,63 @@
    picked up from the crest's gilding. Interpolated in OKLCH so the midtones
    stay rich rather than greying out the way sRGB blending does. */
 .surface-deep {
+  /* Baseline for Safari < 16.2 (no color-mix(), no gradient interpolation
+     spaces): the same stops pre-mixed as hex-with-alpha literals, blended in
+     sRGB. Keep in sync with the palette above. */
   background:
-    radial-gradient(
-      55rem 32rem at 8% -12%,
-      color-mix(in srgb, var(--color-primary-mid) 55%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      42rem 30rem at 96% 108%,
-      color-mix(in srgb, var(--color-secondary) 14%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(
-      158deg in oklch,
-      var(--color-primary) 0%,
-      color-mix(in srgb, var(--color-primary) 62%, var(--color-primary-dark)) 46%,
-      var(--color-primary-dark) 100%
-    );
+    radial-gradient(55rem 32rem at 8% -12%, #95045b8c, transparent 62%),
+    radial-gradient(42rem 30rem at 96% 108%, #dfb52a24, transparent 60%),
+    linear-gradient(158deg, #690742 0%, #570837 46%, #390924 100%);
+}
+
+@supports (background: linear-gradient(in oklch, red, red)) {
+  .surface-deep {
+    background:
+      radial-gradient(
+        55rem 32rem at 8% -12%,
+        color-mix(in srgb, var(--color-primary-mid) 55%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        42rem 30rem at 96% 108%,
+        color-mix(in srgb, var(--color-secondary) 14%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        158deg in oklch,
+        var(--color-primary) 0%,
+        color-mix(in srgb, var(--color-primary) 62%, var(--color-primary-dark)) 46%,
+        var(--color-primary-dark) 100%
+      );
+  }
 }
 
 /* Soft tinted panel used behind alternating light sections. A whisper of
    gold on one side and blush on the other keeps large light areas from
    reading as flat off-white. */
 .surface-soft {
+  /* Baseline for browsers without color-mix(); see .surface-deep. */
   background:
-    radial-gradient(
-      46rem 28rem at 88% -5%,
-      color-mix(in srgb, var(--color-secondary) 9%, transparent),
-      transparent 58%
-    ),
-    radial-gradient(
-      40rem 26rem at 4% 104%,
-      color-mix(in srgb, var(--color-primary-mid) 6%, transparent),
-      transparent 55%
-    ),
+    radial-gradient(46rem 28rem at 88% -5%, #dfb52a17, transparent 58%),
+    radial-gradient(40rem 26rem at 4% 104%, #95045b0f, transparent 55%),
     var(--color-background-soft);
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  .surface-soft {
+    background:
+      radial-gradient(
+        46rem 28rem at 88% -5%,
+        color-mix(in srgb, var(--color-secondary) 9%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        40rem 26rem at 4% 104%,
+        color-mix(in srgb, var(--color-primary-mid) 6%, transparent),
+        transparent 55%
+      ),
+      var(--color-background-soft);
+  }
 }
 
 /* Bright band for a call to action wedged between two dark sections.
@@ -320,17 +326,26 @@
    it separates cleanly from `.surface-deep` on either side, instead of the
    three fields reading as one continuous gradient. */
 .surface-accent {
+  /* Baseline for browsers without color-mix(); see .surface-deep. */
   background:
-    radial-gradient(
-      40rem 24rem at 100% 50%,
-      color-mix(in srgb, var(--color-secondary) 20%, transparent),
-      transparent 65%
-    ),
-    linear-gradient(
-      100deg in oklch,
-      var(--color-primary-mid) 0%,
-      var(--color-primary-light) 100%
-    );
+    radial-gradient(40rem 24rem at 100% 50%, #dfb52a33, transparent 65%),
+    linear-gradient(100deg, #95045b 0%, #b62b83 100%);
+}
+
+@supports (background: linear-gradient(in oklch, red, red)) {
+  .surface-accent {
+    background:
+      radial-gradient(
+        40rem 24rem at 100% 50%,
+        color-mix(in srgb, var(--color-secondary) 20%, transparent),
+        transparent 65%
+      ),
+      linear-gradient(
+        100deg in oklch,
+        var(--color-primary-mid) 0%,
+        var(--color-primary-light) 100%
+      );
+  }
 }
 
 /* Hairline gold rule used to cap sections and cards. */
