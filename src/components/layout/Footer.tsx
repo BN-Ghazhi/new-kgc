@@ -14,11 +14,11 @@ export default function Footer() {
   const headquarters = branches.find((b) => b.isHeadquarters);
 
   return (
-    /* Flat primary-dark rather than `.surface-deep`: the footer is the page's
-       base layer, and giving it the same gradient as the content sections
-       above made the two blur together. */
-    <footer className="bg-primary-dark text-white">
-      <div className="h-1 bg-secondary" />
+    /* Its own, much darker gradient rather than `.surface-deep`: the footer
+       is the page's base layer, and sharing the content sections' field made
+       the two blur together. */
+    <footer className="surface-footer text-white">
+      <div className="rule-ember h-1" />
       <div className="container-app grid gap-12 sm:grid-cols-2 lg:grid-cols-5 py-16">
         <div>
           <div className="flex items-center gap-3">

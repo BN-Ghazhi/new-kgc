@@ -25,7 +25,7 @@ export default function GreaterGraceSection() {
     <section className="relative overflow-hidden surface-deep text-white">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-secondary/10 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-accent-light/15 blur-3xl"
       />
 
       <div className="relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-0">
@@ -80,7 +80,7 @@ export default function GreaterGraceSection() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/events"
-              className="inline-flex items-center gap-2 rounded-control bg-secondary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-dark shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:bg-secondary-light hover:shadow-glow-secondary active:translate-y-0 active:scale-[0.97] motion-reduce:active:scale-100 sm:text-sm"
+              className="inline-flex items-center gap-2 btn-ember rounded-control px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] shadow-sm transition-[background-color,box-shadow,transform] duration-300 ease-out-soft active:translate-y-0 active:scale-[0.97] motion-reduce:active:scale-100 sm:text-sm"
             >
               See Upcoming Events <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -103,7 +103,7 @@ export default function GreaterGraceSection() {
             sizes="(min-width: 1024px) 48vw, 100vw"
             className="object-cover"
           />
-          {/* Softens the seam where the photo meets the navy background. */}
+          {/* Softens the seam where the photo meets the wine background. */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-linear-to-r from-primary via-primary/25 to-transparent lg:from-primary lg:via-primary/10"

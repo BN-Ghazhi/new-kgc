@@ -58,7 +58,7 @@ export default function EventsListingClient() {
                 <p className="mt-5 text-white/80">{featured.description}</p>
                 <a
                   href={`/events/${featured.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary-dark hover:bg-secondary-light"
+                  className="mt-6 inline-flex items-center gap-2 btn-ember rounded-full px-6 py-3 text-sm font-semibold"
                 >
                   View Details &amp; Register
                 </a>

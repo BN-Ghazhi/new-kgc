@@ -2,12 +2,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "accent" | "outline" | "ghost";
+type Variant = "primary" | "cream" | "secondary" | "accent" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-secondary text-primary-dark hover:bg-secondary-light hover:shadow-glow-secondary",
+  primary: "btn-ember",
+  // Cream fill for the hottest backdrops (`.surface-blaze`), where the
+  // coral button would melt into the orange behind it.
+  cream: "bg-background-soft text-primary-dark hover:bg-white hover:shadow-md",
   secondary: "bg-primary text-white hover:bg-primary-light hover:shadow-md",
   accent: "bg-accent text-white hover:bg-accent-light hover:shadow-md",
   // The outline variant sits on dark, image-backed panels, so it stays

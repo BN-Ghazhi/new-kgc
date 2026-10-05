@@ -21,11 +21,13 @@ export default function HeroSection() {
           priority
           className="motion-safe:animate-[scale-in_2s_var(--ease-out-quart)_both] object-cover"
         />
-        {/* Two-part scrim. A left-to-right wash keeps the copy legible while
-            letting the right of the frame stay bright, and a lighter vertical
-            pass anchors the text without flattening the whole photograph. */}
-        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary-dark/75 to-primary-dark/15" />
+        {/* Three-part treatment. A wine → crimson → clear wash keeps the copy
+            legible while the right of the frame stays bright; a lighter
+            vertical pass anchors the text; and an orange glow, screened over
+            the photograph, warms its brightest areas. */}
+        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary/70 via-45% to-primary-mid/10" />
         <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/40" />
+        <div aria-hidden className="photo-glow absolute inset-0" />
       </div>
 
       <div className="container-app relative z-10">

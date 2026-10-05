@@ -25,11 +25,11 @@ export default function Header() {
   return (
     <header
       className={cn(
-        // Deep purple. A white bar cut a bright stripe across the top of the
-        // page, but matching the announcement bar's plum merged the two into
-        // one flat slab. This sits darker and shifted toward violet, so the
-        // header reads as its own tier while the gold and crest still pop.
-        "sticky top-0 z-50 w-full border-b border-secondary/25 bg-purple-deep transition-shadow duration-300",
+        // Deep wine. A white bar cut a bright stripe across the top of the
+        // page, but matching the announcement bar's colour merged the two into
+        // one flat slab. This sits a shade darker, so the header reads as its
+        // own tier while the gold and crest still pop.
+        "sticky top-0 z-50 w-full border-b border-secondary/25 bg-header transition-shadow duration-300",
         scrolled && "shadow-lg"
       )}
     >

@@ -9,37 +9,32 @@
    token emitted on :root so plain CSS can still use var(--color-*). */
 @theme static {
   /* Core brand palette — edit here to re-theme the entire site.
-     Built from the chapel crest: magenta #9e005d, gold #fcf281 and
-     crimson #d72e28.
-
-     The crest's magenta is fully saturated, which is right for a small
-     emblem but harsh across large areas. So the ramp below keeps the
-     crest's hue (~324°) and eases saturation back as lightness drops:
-     deep, slightly muted plums carry the big surfaces, while the pure
-     crest magenta is held back for accents where it earns attention. */
-  --color-primary-dark: #390924;
-  --color-primary: #690742;
-  /* The crest magenta itself — accents, highlights, gradient tips. */
-  --color-primary-mid: #95045b;
-  --color-primary-light: #b62b83;
-  /* Gold, brought down from the crest's near-white tint so it reads as
-     metal on light backgrounds instead of washing out. */
-  --color-secondary: #dfb52a;
-  --color-secondary-light: #f5d866;
-  --color-accent: #d62f29;
-  --color-accent-light: #e45d4e;
+     One continuous warm ramp, taken from the Greater Grace poster:
+     deep wine → blood red → crimson → rich red → coral → glowing orange.
+     The orange is the hot end of the red system, not a separate accent, so
+     glows and highlights always read as light falling on the wine. */
+  --color-primary-dark: #4a0d18;
+  --color-primary: #6e1423;
+  --color-primary-mid: #941f2f;
+  --color-primary-light: #c52f2f;
+  /* Coral and glowing orange — the warm end of the ramp. */
+  --color-accent: #e94a32;
+  --color-accent-light: #f47a32;
+  /* Golden-orange highlight, as it reads on wine. On cream it is too pale
+     to read as text, so light contexts swap in a burnt orange — see the
+     `body` / dark-surface rules below. */
+  --color-secondary: #f6a23a;
+  --color-secondary-light: #f8c27a;
   --color-background: #ffffff;
-  /* Neutrals share the brand hue at very low saturation, so greys read as
-     part of the palette rather than as a cold, unrelated wash. */
-  --color-background-soft: #fbf4f7;
-  /* Deep purple — the header sits on this. The hue is pushed toward violet
-     (~300°) rather than the crest's magenta (~324°), which is what reads as
-     "purple" rather than another shade of the brand plum, and it keeps the
-     header distinct from the announcement bar above it. */
-  --color-purple-deep: #371037;
-  --color-grey-light: #ecdfe6;
-  --color-text-dark: #281a22;
-  --color-text-muted: #785e6d;
+  /* Cream rather than white for light sections, so the red fields beside
+     them feel rich rather than overwhelming. */
+  --color-background-soft: #faf6ef;
+  /* The header sits on this: a shade darker than the announcement bar's
+     --color-primary, so the two read as separate tiers. */
+  --color-header: #4a0d18;
+  --color-grey-light: #ebdfd2;
+  --color-text-dark: #2b1216;
+  --color-text-muted: #74585a;
 
   /* Shared corner scale — softly rounded rather than pill-shaped, so the
      design reads as refined without losing its editorial structure. */
@@ -70,16 +65,16 @@
   --duration-entrance: 620ms;
   --duration-slow: 640ms;
 
-  /* Tinted with the brand magenta rather than neutral black, so elevation
+  /* Tinted with the brand wine rather than neutral black, so elevation
      reads as part of the palette instead of a grey wash. The scale is
      deliberately shallow — this design leans on borders and flat colour
      blocks for structure, with shadow reserved for genuine lift. */
-  --shadow-xs: 0 1px 1px 0 rgb(57 9 36 / 0.04);
-  --shadow-sm: 0 1px 2px 0 rgb(57 9 36 / 0.06);
-  --shadow-md: 0 2px 8px -2px rgb(57 9 36 / 0.09), 0 1px 3px -1px rgb(57 9 36 / 0.06);
-  --shadow-lg: 0 8px 20px -6px rgb(57 9 36 / 0.13), 0 3px 8px -4px rgb(57 9 36 / 0.08);
-  --shadow-xl: 0 18px 40px -12px rgb(57 9 36 / 0.2), 0 6px 16px -8px rgb(57 9 36 / 0.1);
-  --shadow-glow-secondary: 0 6px 18px -6px rgb(223 181 42 / 0.45);
+  --shadow-xs: 0 1px 1px 0 rgb(74 13 24 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(74 13 24 / 0.06);
+  --shadow-md: 0 2px 8px -2px rgb(74 13 24 / 0.09), 0 1px 3px -1px rgb(74 13 24 / 0.06);
+  --shadow-lg: 0 8px 20px -6px rgb(74 13 24 / 0.13), 0 3px 8px -4px rgb(74 13 24 / 0.08);
+  --shadow-xl: 0 18px 40px -12px rgb(74 13 24 / 0.2), 0 6px 16px -8px rgb(74 13 24 / 0.1);
+  --shadow-glow-secondary: 0 6px 18px -6px rgb(240 90 71 / 0.5);
 }
 
 @theme inline {
@@ -238,114 +233,148 @@
   background: linear-gradient(
     to right,
     var(--color-secondary),
-    #dfb52a33
+    transparent
   );
 }
 
 .eyebrow-rule.justify-center::before {
   background: linear-gradient(
     to right,
-    #dfb52a33,
+    transparent,
     var(--color-secondary)
   );
 }
 
 /* ==========================================================================
-   Surface treatments
-   Richer backdrops for the full-bleed dark sections, so large colour fields
-   have depth instead of reading as flat blocks.
+   Contextual highlight colour
+   The golden-orange highlight only reads on wine. On cream and white it
+   drops to ~2:1, so light contexts use a burnt orange (5.7:1 on cream),
+   and every dark surface switches back. Utilities like `text-secondary`
+   read the variable, so they pick the right one automatically.
    ========================================================================== */
+body {
+  --color-secondary: #a8401a;
+  --color-secondary-light: #8f3615;
+}
 
-/* Deep brand gradient. Three stops through the plum ramp rather than two,
-   so the field has a genuine sense of depth instead of a flat wash, plus a
-   restrained magenta bloom off the top-left and a warm gold cast low-right
-   picked up from the crest's gilding. Interpolated in OKLCH so the midtones
-   stay rich rather than greying out the way sRGB blending does. */
+.surface-deep,
+.surface-wine,
+.surface-blaze,
+.surface-footer,
+.bg-primary,
+.bg-primary-dark,
+.bg-primary-mid,
+.bg-header {
+  --color-secondary: #f6a23a;
+  --color-secondary-light: #f8c27a;
+}
+
+/* ==========================================================================
+   Surface treatments
+   Never a flat red: each dark field layers a soft orange glow behind the
+   content, deep wine at the edges for contrast, and a faint grain so the
+   colour has atmosphere rather than reading as a digital fill.
+
+   Colours are written as hex-with-alpha literals rather than color-mix() so
+   the surfaces render identically on Safari 15 (iPhone 7 / iOS 15), which
+   has no color-mix(). Keep them in sync with the palette above.
+   ========================================================================== */
+:root {
+  /* Fine warm grain. An inline SVG turbulence tile — no extra request, and
+     alpha is driven by the noise itself so it never reads as a flat tint. */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .7 .14 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Deep wine field: hero-adjacent sections and page headers. An orange glow
+   upper-right, an ember warmth low-left, and a wine vignette pulling the
+   edges down so the centre feels lit. */
 .surface-deep {
-  /* Baseline for Safari < 16.2 (no color-mix(), no gradient interpolation
-     spaces): the same stops pre-mixed as hex-with-alpha literals, blended in
-     sRGB. Keep in sync with the palette above. */
   background:
-    radial-gradient(55rem 32rem at 8% -12%, #95045b8c, transparent 62%),
-    radial-gradient(42rem 30rem at 96% 108%, #dfb52a24, transparent 60%),
-    linear-gradient(158deg, #690742 0%, #570837 46%, #390924 100%);
+    var(--texture-grain),
+    radial-gradient(60rem 36rem at 80% 12%, #f47a322e, transparent 62%),
+    radial-gradient(40rem 26rem at 8% 108%, #e94a3226, transparent 62%),
+    radial-gradient(130% 100% at 50% 40%, transparent 52%, #3d0914a6 100%),
+    linear-gradient(155deg, #4a0d18 0%, #6e1423 50%, #941f2f 100%);
 }
 
-@supports (background: linear-gradient(in oklch, red, red)) {
-  .surface-deep {
-    background:
-      radial-gradient(
-        55rem 32rem at 8% -12%,
-        color-mix(in srgb, var(--color-primary-mid) 55%, transparent),
-        transparent 62%
-      ),
-      radial-gradient(
-        42rem 30rem at 96% 108%,
-        color-mix(in srgb, var(--color-secondary) 14%, transparent),
-        transparent 60%
-      ),
-      linear-gradient(
-        158deg in oklch,
-        var(--color-primary) 0%,
-        color-mix(in srgb, var(--color-primary) 62%, var(--color-primary-dark)) 46%,
-        var(--color-primary-dark) 100%
-      );
-  }
+/* Ministries: wine → crimson → warm red, with large sweeping translucent
+   curves and barely-visible circular forms — layered red-on-red. */
+.surface-wine {
+  background:
+    var(--texture-grain),
+    /* Faint concentric rings, upper right and lower left. */
+    radial-gradient(circle at 94% 6%, transparent 13.9rem, #ffffff0d 14rem, #ffffff0d 14.1rem, transparent 14.2rem),
+    radial-gradient(circle at 94% 6%, transparent 21.9rem, #ffffff08 22rem, #ffffff08 22.1rem, transparent 22.2rem),
+    radial-gradient(circle at 3% 97%, transparent 17.9rem, #ffffff08 18rem, #ffffff08 18.1rem, transparent 18.2rem),
+    /* Sweeping curves: very wide, flat ellipses with a crisp edge. */
+    radial-gradient(ellipse 95rem 24rem at 30% 118%, #ffffff0a 98%, transparent 100%),
+    radial-gradient(ellipse 80rem 30rem at 110% 115%, #e94a3224 97%, transparent 100%),
+    /* Warm glow behind the card grid. */
+    radial-gradient(55rem 32rem at 50% 55%, #f47a3224, transparent 65%),
+    radial-gradient(120% 100% at 50% 40%, transparent 55%, #3d091499 100%),
+    linear-gradient(170deg, #4a0d18 0%, #6e1423 42%, #941f2f 78%, #a82b2e 100%);
 }
 
-/* Soft tinted panel used behind alternating light sections. A whisper of
-   gold on one side and blush on the other keeps large light areas from
-   reading as flat off-white. */
+/* Giving: the most dramatic field on the site. A full run of the ramp from
+   wine to glowing orange, with large blurred arcs of orange and red behind
+   the copy. The copy sits on the darker side; the hot end stays clear. */
+.surface-blaze {
+  background:
+    var(--texture-grain),
+    /* Blurred arcs: wide elliptical rings with very soft edges. Ellipses
+       rather than circles, so the arcs still sweep on a short band instead
+       of slicing it into vertical stripes. */
+    radial-gradient(ellipse 60rem 22rem at 85% 140%, transparent 55%, #f6a23a4d 72%, transparent 92%),
+    radial-gradient(ellipse 52rem 18rem at 15% -60%, transparent 55%, #e04a3247 72%, transparent 92%),
+    /* Glow behind the text block. */
+    radial-gradient(36rem 20rem at 30% 50%, #f47a3229, transparent 70%),
+    radial-gradient(120% 140% at 50% 50%, transparent 55%, #4a0d1873 100%),
+    linear-gradient(105deg, #641b2a 0%, #a52332 40%, #e04a32 74%, #f07832 100%);
+}
+
+/* Footer: much darker, the page's base layer. A gradient rather than a flat
+   fill, but no glow, so it settles below the content instead of competing. */
+.surface-footer {
+  background:
+    var(--texture-grain),
+    linear-gradient(180deg, #3d0914 0%, #5e1020 60%, #741827 100%);
+}
+
+/* Cream panel behind alternating light sections: a whisper of orange glow
+   and blush so large light areas stay warm without tipping into pink. */
 .surface-soft {
-  /* Baseline for browsers without color-mix(); see .surface-deep. */
   background:
-    radial-gradient(46rem 28rem at 88% -5%, #dfb52a17, transparent 58%),
-    radial-gradient(40rem 26rem at 4% 104%, #95045b0f, transparent 55%),
+    radial-gradient(46rem 28rem at 88% -5%, #f47a3214, transparent 58%),
+    radial-gradient(40rem 26rem at 4% 104%, #c52f2f0d, transparent 55%),
     var(--color-background-soft);
 }
 
-@supports (color: color-mix(in srgb, red, red)) {
-  .surface-soft {
-    background:
-      radial-gradient(
-        46rem 28rem at 88% -5%,
-        color-mix(in srgb, var(--color-secondary) 9%, transparent),
-        transparent 58%
-      ),
-      radial-gradient(
-        40rem 26rem at 4% 104%,
-        color-mix(in srgb, var(--color-primary-mid) 6%, transparent),
-        transparent 55%
-      ),
-      var(--color-background-soft);
-  }
+/* Primary call-to-action fill: coral → glowing orange. Text on it is deep
+   wine (4.6–6.3:1); white would fall to ~2.5:1 at the orange end. */
+.btn-ember {
+  background-color: #f05a47;
+  background-image: linear-gradient(100deg, #f05a47 0%, #f28a4b 100%);
+  color: var(--color-primary-dark);
 }
 
-/* Bright band for a call to action wedged between two dark sections.
-   Lifted well above --color-primary and pushed toward the crest magenta so
-   it separates cleanly from `.surface-deep` on either side, instead of the
-   three fields reading as one continuous gradient. */
-.surface-accent {
-  /* Baseline for browsers without color-mix(); see .surface-deep. */
+.btn-ember:hover {
+  background-image: linear-gradient(100deg, #f26a52 0%, #f49a5a 100%);
+  box-shadow: var(--shadow-glow-secondary);
+}
+
+/* Warm hairline capping the footer — the ramp's hot end in one stroke. */
+.rule-ember {
+  background: linear-gradient(90deg, #c52f2f, #f05a47 35%, #f28a4b 70%, #f6a23a);
+}
+
+/* Orange glow laid over a photograph with `screen`, so it lifts the bright
+   areas of the image most — light catching the scene, not a tint on it. */
+.photo-glow {
   background:
-    radial-gradient(40rem 24rem at 100% 50%, #dfb52a33, transparent 65%),
-    linear-gradient(100deg, #95045b 0%, #b62b83 100%);
-}
-
-@supports (background: linear-gradient(in oklch, red, red)) {
-  .surface-accent {
-    background:
-      radial-gradient(
-        40rem 24rem at 100% 50%,
-        color-mix(in srgb, var(--color-secondary) 20%, transparent),
-        transparent 65%
-      ),
-      linear-gradient(
-        100deg in oklch,
-        var(--color-primary-mid) 0%,
-        var(--color-primary-light) 100%
-      );
-  }
+    radial-gradient(46rem 32rem at 74% 28%, #f47a3280, transparent 66%),
+    radial-gradient(32rem 24rem at 96% 88%, #e94a3259, transparent 66%),
+    linear-gradient(90deg, transparent 40%, #f47a321a);
+  mix-blend-mode: screen;
 }
 
 /* Hairline gold rule used to cap sections and cards. */

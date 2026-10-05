@@ -58,6 +58,7 @@ export default function GivePage() {
         title="Partner With Us Through Giving"
         description="“Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.” — 2 Corinthians 9:7"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Give" }]}
+        surface="blaze"
       />
 
       <Reveal as="section" className="py-20 sm:py-28">

@@ -13,6 +13,11 @@ interface PageHeroProps {
    * every page that doesn't pass an image is unaffected.
    */
   image?: string;
+  /**
+   * Backdrop when there is no photograph. `blaze` is the dramatic
+   * wine-to-orange field reserved for giving.
+   */
+  surface?: "deep" | "blaze";
 }
 
 export default function PageHero({
@@ -21,6 +26,7 @@ export default function PageHero({
   description,
   breadcrumb,
   image,
+  surface = "deep",
 }: PageHeroProps) {
   return (
     <section
@@ -28,7 +34,7 @@ export default function PageHero({
         "relative overflow-hidden py-16 text-white sm:py-20",
         // The brand gradient is the backdrop only when there is no photograph;
         // with one it would sit on top of the image and mute it.
-        image ? "bg-primary-dark" : "surface-deep",
+        image ? "bg-primary-dark" : surface === "blaze" ? "surface-blaze" : "surface-deep",
         // A touch more height with a photo, so the image reads as a banner
         // rather than a thin strip behind the text.
         image ? "sm:py-28" : "",
@@ -48,22 +54,23 @@ export default function PageHero({
           />
           {/*
             Two-part scrim, matching the homepage hero's treatment:
-            · a left-to-right wash so the copy sits on deep plum while the
-              right of the frame stays open and the photo remains visible;
+            · a wine → crimson → clear wash so the copy sits on deep wine while
+              the right of the frame stays open and the photo remains visible;
             · a lighter bottom-up pass that anchors the text block and blends
               the banner into the section below it.
-            Both are tinted with the brand plum rather than neutral black, so
-            the photograph reads as part of the palette.
+            An orange glow screened over the top warms the photo's bright
+            areas, so it reads as part of the palette.
           */}
-          <div className="absolute inset-0 bg-linear-to-r from-primary-dark/95 via-primary-dark/70 to-primary-dark/15" />
+          <div className="absolute inset-0 bg-linear-to-r from-primary-dark/95 via-primary/70 via-45% to-primary-mid/10" />
           <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/40" />
+          <div className="photo-glow absolute inset-0" />
         </div>
       ) : (
-        /* Soft gold bloom in the upper right — gives each page header a
+        /* Soft orange bloom in the upper right — gives each page header a
            graphic identity without needing a photograph on every route. */
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-secondary/15 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-accent-light/20 blur-3xl"
         />
       )}
       <div className="container-app relative">
