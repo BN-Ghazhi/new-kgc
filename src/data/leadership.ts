@@ -186,6 +186,17 @@ Through his apostolic leadership, prophetic ministry and unwavering commitment t
     bio: "Profile to be confirmed. Proph. Patrick Josiah serves as Branch Pastor of the Nungua Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
     isPlaceholderBio: true,
   },
+  {
+    slug: "rev-samuel-antwi",
+    name: "Rev. Samuel Antwi",
+    position: "Branch Pastor",
+    branchSlug: "united-kingdom",
+    photo: "/images/leadership/leader-3.svg",
+    imageAlt: "Portrait placeholder — awaiting a photograph of Rev. Samuel Antwi",
+    shortBio: "Branch Pastor, United Kingdom Branch. Full profile to be confirmed.",
+    bio: "Profile to be confirmed. Rev. Samuel Antwi serves as Branch Pastor of the United Kingdom Branch of Kingdom Grace Chapel. A verified biography will be published once supplied by the church office.",
+    isPlaceholderBio: true,
+  },
 ];
 
 /** The featured senior leader — used on the leadership page and homepage. */

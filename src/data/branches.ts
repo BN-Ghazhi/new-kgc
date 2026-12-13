@@ -8,11 +8,14 @@ import { churchInfo } from "./site";
  * headquarters status, branch pastor, and Google Maps link (where
  * supplied).
  *
- * NOT invented for branches other than the headquarters: service times,
- * phone, email, street address, description, and photography. These stay
- * as `null` / empty / clearly labelled placeholders until the church
- * supplies verified details — the UI renders "to be confirmed" copy for
- * these rather than guessing.
+ * CONTACT: every branch uses the church's main email
+ * (churchInfo.contact.email). The Ghana branches use the main church phone
+ * line; the UK branch uses its own UK numbers from its published banner.
+ *
+ * INTRODUCTIONS (`description`) are written only from the verified facts
+ * above (location and pastor). Still outstanding for some branches:
+ * street address, map link and photography; these stay `null` / placeholder
+ * until the church supplies verified details.
  *
  * BRANCH PASTORS
  * --------------
@@ -37,12 +40,11 @@ export const branches: Branch[] = [
     region: "Greater Accra",
     isHeadquarters: true,
     description:
-      "The headquarters of Kingdom Grace Chapel, where the church's leadership is based.",
+      "Weija Headquarters is the home of Kingdom Grace Chapel and the base of the church's leadership. Under the Founder and General Overseer, Bishop-Elect Dr. Seth Nana Opoku, with Rev. Matthew Frimpong as resident branch pastor, it is a place of worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: churchInfo.headquarters.address,
     isPlaceholderAddress: false,
-    // The church's main published line — not yet confirmed as this specific branch's direct line.
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "bishop-elect-dr-seth-nana-opoku",
     serviceTimes: churchInfo.serviceTimes,
     googleMaps: "https://maps.app.goo.gl/rQaVQi9pZrZevNnX9",
@@ -61,10 +63,12 @@ export const branches: Branch[] = [
     city: "Accra",
     region: "Greater Accra",
     isHeadquarters: false,
+    description:
+      "The Osu Branch of Kingdom Grace Chapel serves the Osu community in Accra under the leadership of Pas. George Akuamua. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "pas-george-akuamua",
     serviceTimes: [
       {
@@ -105,10 +109,12 @@ export const branches: Branch[] = [
     city: "Accra",
     region: "Greater Accra",
     isHeadquarters: false,
+    description:
+      "The Kaneshie Mataheko Branch of Kingdom Grace Chapel serves the Kaneshie Mataheko community in Accra under the leadership of Pas. Seth Dumeloameo. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "pas-seth-dumeloameo",
     serviceTimes: [
       {
@@ -147,10 +153,12 @@ export const branches: Branch[] = [
     city: "Accra",
     region: "Greater Accra",
     isHeadquarters: false,
+    description:
+      "The Kwabenya Branch of Kingdom Grace Chapel, located at Abuom Top, serves the Kwabenya community in Accra under the leadership of Pas. Praise Opoku. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "pas-praise-opoku",
     serviceTimes: [
       {
@@ -189,10 +197,12 @@ export const branches: Branch[] = [
     city: "Accra",
     region: "Greater Accra",
     isHeadquarters: false,
+    description:
+      "The La Branch of Kingdom Grace Chapel serves the La community in Accra under the leadership of Pas. Emmanuel K. Agyin. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "pas-emmanuel-k-agyin",
     serviceTimes: [
       {
@@ -232,10 +242,12 @@ export const branches: Branch[] = [
     city: "Accra",
     region: "Greater Accra",
     isHeadquarters: false,
+    description:
+      "The Nungua Branch of Kingdom Grace Chapel serves the Nungua community in Accra under the leadership of Proph. Patrick Josiah. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "proph-patrick-josiah",
     serviceTimes: [
       {
@@ -277,10 +289,12 @@ export const branches: Branch[] = [
     city: "Kasoa",
     region: "Central Region",
     isHeadquarters: false,
+    description:
+      "The Kasoa Buduburam Branch of Kingdom Grace Chapel serves Buduburam and the wider Kasoa area in the Central Region under the leadership of Pas. Samuel Asafo. It is a family of believers gathered for worship, prayer and the teaching of God's Word. You are welcome to join us.",
     address: null,
     isPlaceholderAddress: true,
-    phone: null,
-    email: null,
+    phone: churchInfo.contact.phone,
+    email: churchInfo.contact.email,
     pastorSlug: "pas-samuel-asafo",
     serviceTimes: [
       {
@@ -312,6 +326,41 @@ export const branches: Branch[] = [
     mapEmbedPlaceholder: false,
     latitude: 5.4974199,
     longitude: -0.4803116,
+  },
+  {
+    id: "uk-andover",
+    slug: "united-kingdom",
+    name: "United Kingdom Branch",
+    displayName: "United Kingdom Branch",
+    area: "Andover",
+    city: "Hampshire",
+    region: "United Kingdom",
+    isHeadquarters: false,
+    description:
+      "The United Kingdom Branch of Kingdom Grace Chapel meets at King Arthur's Hall in Andover, Hampshire, under the leadership of Rev. Samuel Antwi. It brings the church's ministry of grace to the UK, with worship, prayer and the teaching of God's Word every Sunday. You are welcome to join us.",
+    // Details below are taken from the branch's own published banner.
+    address: "King Arthur's Hall, Andover, Hampshire SP10 4BS, United Kingdom",
+    isPlaceholderAddress: false,
+    phone: "07368 973175 / 07863 500428",
+    email: churchInfo.contact.email,
+    pastorSlug: "rev-samuel-antwi",
+    serviceTimes: [
+      {
+        id: "uk-sunday-service",
+        name: "Sunday Service",
+        day: "Sunday",
+        time: "9:30 AM – 11:30 AM",
+        displayTime: "9:30 AM – 11:30 AM",
+        startTime: "09:30",
+        endTime: "11:30",
+        sortOrder: 1,
+      },
+    ],
+    googleMaps: null,
+    // Real photograph of the branch venue, supplied by the church.
+    image: "/images/branches/uk-andover-branch.jpg",
+    gallery: ["/images/branches/uk-andover-branch.jpg"],
+    mapEmbedPlaceholder: true,
   },
 ];
 

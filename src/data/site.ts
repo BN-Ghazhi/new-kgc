@@ -123,14 +123,14 @@ export const churchInfo: ChurchInfo = {
   },
   /**
    * Must match the number of entries in the verified directory in
-   * `data/branches.ts` (currently 7). It was previously hardcoded to 10,
+   * `data/branches.ts` (currently 8). It was previously hardcoded to 10,
    * which overstated the roster the site can actually show.
    *
    * Not imported from `branches.ts` on purpose: that module already imports
    * `churchInfo` from here, so referencing it would create a circular
    * import. Update this by hand when a branch is added there.
    */
-  branchCountApprox: 7,
+  branchCountApprox: 8,
   /**
    * Derived from the founding year rather than hardcoded — the previous
    * fixed `34` silently became wrong every January.
