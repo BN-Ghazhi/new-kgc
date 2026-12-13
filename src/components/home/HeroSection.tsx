@@ -22,12 +22,16 @@ export default function HeroSection() {
           className="motion-safe:animate-[scale-in_2s_var(--ease-out-quart)_both] object-cover"
         />
         {/* Three-part treatment. A wine → crimson → clear wash keeps the copy
-            legible while the right of the frame stays bright; a lighter
+            legible while the right of the frame stays bright; a light
             vertical pass anchors the text; and an orange glow, screened over
-            the photograph, warms its brightest areas. */}
-        <div className="absolute inset-0 bg-linear-to-r from-primary-dark via-primary/70 via-45% to-primary-mid/10" />
-        <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/40" />
-        <div aria-hidden className="photo-glow absolute inset-0" />
+            the photograph, warms its brightest areas. Kept light so the
+            photograph, not the gradient, carries the hero. */}
+        <div className="absolute inset-0 bg-linear-to-r from-primary-dark/80 via-primary/40 via-40% to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-primary-dark/60 via-transparent to-primary-dark/20" />
+        {/* On narrow screens the copy spans the full width, so the sideways
+            wash fades out behind it; a light even tint keeps it legible. */}
+        <div className="absolute inset-0 bg-primary-dark/35 lg:hidden" />
+        <div aria-hidden className="photo-glow absolute inset-0 opacity-60" />
       </div>
 
       <div className="container-app relative z-10">
