@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, Send, Loader2 } from "lucide-react";
 import { Field, inputClass } from "./FormField";
+import WhatsAppHandoff from "./WhatsAppHandoff";
 import { submitEventRegistration } from "@/lib/actions";
 import { branches } from "@/data/branches";
 
@@ -24,6 +25,8 @@ type FormOutput = z.output<typeof schema>;
 export default function EventRegistrationForm({ eventTitle }: { eventTitle: string }) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  // Set when the site couldn't save the form and it goes to WhatsApp instead.
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const {
     register,
@@ -37,10 +40,29 @@ export default function EventRegistrationForm({ eventTitle }: { eventTitle: stri
 
   const onSubmit = async (data: FormOutput) => {
     const result = await submitEventRegistration({ ...data, eventTitle });
+    if (result.whatsappUrl) {
+      setWhatsappUrl(result.whatsappUrl);
+      // May be blocked as a popup after the await (notably iOS Safari); the
+      // handoff panel always offers the same link as a button.
+      window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
     setStatus(result.success ? "success" : "error");
     setMessage(result.message);
     if (result.success) reset();
   };
+
+  if (whatsappUrl) {
+    return (
+      <WhatsAppHandoff
+        url={whatsappUrl}
+        onReset={() => {
+          reset();
+          setWhatsappUrl(null);
+        }}
+      />
+    );
+  }
 
   if (status === "success") {
     return (
