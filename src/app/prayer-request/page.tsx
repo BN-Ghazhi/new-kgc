@@ -25,8 +25,10 @@ export default function PrayerRequestPage() {
           <div className="mb-8 flex items-start gap-3 rounded-card border border-grey-light bg-background-soft p-5">
             <HandHeart className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
             <p className="text-sm text-text-muted">
-              You may mark your request as confidential — it will only be
-              seen by our dedicated prayer team.
+              Your request is sent to our prayer team on WhatsApp. When you
+              submit, WhatsApp opens with your request ready — just press
+              send. You may mark it as confidential, and it will only be seen
+              by our dedicated prayer team.
             </p>
           </div>
           <PrayerForm />

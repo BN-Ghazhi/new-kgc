@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Send, Loader2 } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { Field, inputClass } from "./FormField";
-import { submitPrayerRequest } from "@/lib/actions";
+import { churchInfo } from "@/data/site";
 
 const categories = [
   "Healing",
@@ -30,32 +30,86 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+/**
+ * Prayer requests are delivered over WhatsApp (click-to-chat): submitting
+ * opens WhatsApp with the request pre-written to the church's number, and
+ * the visitor presses send. Nothing is stored on this site's server.
+ */
+function buildWhatsAppUrl(data: FormValues) {
+  const text = [
+    "*Prayer Request — Kingdom Grace Chapel website*",
+    "",
+    `*Name:* ${data.fullName}`,
+    `*Phone:* ${data.phone}`,
+    `*Email:* ${data.email}`,
+    `*Category:* ${data.category}`,
+    `*Confidential:* ${data.confidential ? "Yes — prayer team only" : "No"}`,
+    `*OK to contact me:* ${data.permissionToContact ? "Yes" : "No"}`,
+    "",
+    "*Request:*",
+    data.request.trim(),
+  ].join("\n");
+  return `${churchInfo.contact.whatsappLink}?text=${encodeURIComponent(text)}`;
+}
+
 export default function PrayerForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
+  // The prepared WhatsApp link once the form is valid; null while editing.
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async (data: FormValues) => {
-    const result = await submitPrayerRequest(data);
-    setStatus(result.success ? "success" : "error");
-    setMessage(result.message);
-    if (result.success) reset();
+  const onSubmit = (data: FormValues) => {
+    const url = buildWhatsAppUrl(data);
+    setWhatsappUrl(url);
+    // Validation is async, so some browsers (notably iOS Safari) treat this
+    // as an unsolicited popup and block it. The confirmation panel below
+    // always offers the same link as a button, which a tap can't be blocked.
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  if (status === "success") {
+  if (whatsappUrl) {
     return (
       <div
         role="status"
-        className="flex items-start gap-3 rounded-card border border-primary/20 bg-primary/5 p-6"
+        className="rounded-card border border-primary/20 bg-primary/5 p-6"
       >
-        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-        <p className="text-sm text-primary-dark">{message}</p>
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+          <div className="text-sm text-primary-dark">
+            <p className="font-semibold">One last step: press send in WhatsApp.</p>
+            <p className="mt-1 text-text-muted">
+              Your prayer request has been written out in WhatsApp, addressed
+              to our prayer team on {churchInfo.contact.whatsapp}. It is only
+              delivered once you press send there. If WhatsApp didn&apos;t
+              open, use the button below.
+            </p>
+          </div>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-control bg-[#25D366] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0b3d1f] hover:brightness-105"
+          >
+            <Send className="h-4 w-4" aria-hidden /> Open WhatsApp
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+              setWhatsappUrl(null);
+            }}
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-primary hover:text-primary-light"
+          >
+            Start a new request
+          </button>
+        </div>
       </div>
     );
   }
@@ -98,24 +152,12 @@ export default function PrayerForm() {
         </label>
       </div>
 
-      {status === "error" && (
-        <p role="alert" className="text-sm text-red-600">{message}</p>
-      )}
-
       <button
         type="submit"
-        disabled={isSubmitting}
         className="inline-flex items-center gap-2 rounded-control bg-primary px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-[background-color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-60"
       >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            {"Submitting…"}
-          </>
-        ) : (
-          "Submit Prayer Request"
-        )}
-        {!isSubmitting && <Send className="h-4 w-4" aria-hidden />}
+        Send via WhatsApp
+        <Send className="h-4 w-4" aria-hidden />
       </button>
     </form>
   );

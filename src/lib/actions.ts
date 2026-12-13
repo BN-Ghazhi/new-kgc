@@ -3,6 +3,9 @@
 /**
  * Mock form-handling server actions.
  *
+ * (Prayer requests are not handled here: PrayerForm sends them over
+ * WhatsApp click-to-chat instead.)
+ *
  * Every function below simulates a network delay and returns a
  * success response. Replace the body of each function with a real
  * integration when ready. Suggested options:
@@ -27,19 +30,6 @@ export type ActionResult = { success: boolean; message: string };
 
 async function simulateSubmission(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 600));
-}
-
-export async function submitPrayerRequest(
-  data: Record<string, unknown>
-): Promise<ActionResult> {
-  await simulateSubmission();
-  console.log("[mock] Prayer request submitted:", data);
-  // TODO: connect to Formspree / Resend / Supabase / Firebase here.
-  return {
-    success: true,
-    message:
-      "Thank you. Your prayer request has been received, and our prayer team will lift you up in prayer.",
-  };
 }
 
 export async function submitContactForm(
