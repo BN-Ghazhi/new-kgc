@@ -39,9 +39,8 @@ export default function CookieNotice() {
     >
       <div className="container-app flex flex-col items-center justify-between gap-3 sm:flex-row">
         <p className="text-sm text-text-muted">
-          We use cookies to improve your experience on this site.
-          [Placeholder cookie notice — replace with verified policy details.]
-          See our{" "}
+          We don&apos;t use tracking cookies. Embedded Google Maps may set
+          their own. See our{" "}
           <Link href="/privacy" className="text-primary underline">
             Privacy Policy
           </Link>

@@ -9,62 +9,64 @@ export const metadata: Metadata = {
 };
 
 /**
- * ⚠️ PLACEHOLDER — NOT LEGAL ADVICE — MUST BE REVIEWED BEFORE LAUNCH ⚠️
+ * Describes what the site actually does with data. Keep it in step with
+ * src/lib/actions.ts, src/lib/sheets.ts and the forms: if a form starts
+ * sending data somewhere new, update "Where Your Information Goes".
  *
- * This is draft wording only, written to describe what the site currently
- * does so the page is not blank. It has NOT been reviewed by anyone
- * legally qualified and is not a compliant privacy policy.
- *
- * Note it deliberately does NOT claim submissions are stored or emailed:
- * the server actions in src/lib/actions.ts are still mocks that only log to
- * the console. Once a real integration (Formspree / Resend / Supabase /
- * Firebase) is connected, this policy MUST be updated to name that
- * processor, state where data is held, and give a retention period.
- *
- * TO REPLACE: have this reviewed against Ghana's Data Protection Act, 2012
- * (Act 843) — and GDPR if the church receives visitors from the EU/UK —
- * then remove the `[Placeholder]` markers.
+ * Written in plain terms against Ghana's Data Protection Act, 2012 (Act 843)
+ * and, for UK visitors, UK GDPR. It is not a substitute for legal advice;
+ * have it checked by an adviser when convenient.
  */
+const LAST_UPDATED = "13 December 2026";
+
 const sections = [
   {
+    title: "Who We Are",
+    body: `This website is run by ${churchInfo.name}, headquartered at Weija, Accra, Ghana, with branches in Ghana and the United Kingdom. In this policy, "we" and "us" mean the church. We are responsible for the information you send us through this site.`,
+  },
+  {
     title: "Information We Collect",
-    body: "[Placeholder — confirm before launch.] This website collects only the information you choose to enter into its forms. Depending on the form, that may include your name, email address, telephone number, branch or location, and the content of a message, prayer request, testimony, event registration or membership enquiry.",
+    body: "We only collect what you choose to type into our forms. Depending on the form, that may include your name, phone number, email address, date of birth, gender, home address, preferred branch, the ministries you are interested in, and the content of a message, prayer request, testimony or event registration. We do not ask for payment details on this site.",
+  },
+  {
+    title: "Where Your Information Goes",
+    body: "Prayer requests are sent by WhatsApp: when you submit, WhatsApp opens with your request written out, and it is only sent when you press send. Contact messages, event registrations, membership forms, ministry sign-ups and testimonies are saved to a Google Sheet held in the church's own Google account; if that is unavailable, the form opens WhatsApp in the same way instead. Messages sent by WhatsApp are also handled under WhatsApp's own privacy policy, and information in our Google Sheet is stored by Google on our behalf.",
   },
   {
     title: "How We Use Your Information",
-    body: "[Placeholder — confirm before launch.] Information you submit is used solely to respond to you and to carry out what you asked for — replying to an enquiry, praying over a request, processing an event registration, or following up a membership application. We do not sell your information, and we do not use it for advertising.",
+    body: "We use your information only to do what you asked: to reply to your message, pray over your request, register you for an event, follow up your membership or ministry sign-up, and, where you have given permission, publish your testimony. We do not sell your information, and we do not use it for advertising.",
   },
   {
-    title: "Cookies",
-    body: "[Placeholder — confirm before launch.] This site uses a cookie to remember that you have dismissed the cookie notice, so it is not shown on every visit. If analytics or embedded media are added later, this section must be updated to describe the cookies they set.",
+    title: "Prayer Requests and Testimonies",
+    body: "Requests marked confidential are seen only by our prayer team. A testimony is only published if you tick the box giving permission, and we will leave your name off if you ask to remain anonymous.",
   },
   {
-    title: "Third-Party Services",
-    body: "[Placeholder — confirm before launch.] Some pages embed content from third parties, including Google Maps for our location and YouTube or Facebook for sermon media. When that content loads, those providers may receive your IP address and set their own cookies under their own privacy policies. We do not control those policies.",
+    title: "Who Can See It",
+    body: "Your information is seen only by the church staff, pastors and volunteers who need it to respond to you. We do not share it outside the church unless the law requires us to.",
   },
   {
-    title: "Data Sharing",
-    body: "[Placeholder — confirm before launch.] We do not sell or rent your information. It is seen only by the church staff and volunteers who need it to respond to you, and it is shared outside the church only where we are legally required to do so.",
+    title: "How Long We Keep It",
+    body: "Contact messages and prayer requests: up to 12 months. Event registrations: up to 12 months after the event. Ministry sign-ups and membership records: for as long as you are involved with the church, and removed within 12 months of you asking us to or leaving. Published testimonies: until you ask us to remove them.",
   },
   {
-    title: "Data Retention",
-    body: "[PLACEHOLDER — a retention period must be decided by church leadership and stated here.] We keep submitted information only as long as needed for the purpose you gave it.",
+    title: "Cookies and Your Browser",
+    body: "This site does not use advertising or tracking cookies, and it does not run analytics. It saves a small note in your browser so the cookie notice is not shown again once you have dismissed it. Pages that show a map embed Google Maps, and links to our YouTube and Facebook pages take you to those services; Google, YouTube and Facebook may set their own cookies under their own policies.",
   },
   {
     title: "Your Rights",
-    body: `[Placeholder — confirm before launch.] You may ask what information we hold about you, ask us to correct it, or ask us to delete it. To make any of these requests, email ${churchInfo.contact.email} and we will respond as soon as we reasonably can.`,
+    body: `You can ask us what information we hold about you, ask us to correct it, or ask us to delete it, and you can withdraw permission to publish a testimony at any time. Email ${churchInfo.contact.email} or call ${churchInfo.contact.phone}, and we will respond within one month. If you are not satisfied with our answer, you can complain to Ghana's Data Protection Commission or, in the UK, the Information Commissioner's Office.`,
   },
   {
-    title: "Children's Privacy",
-    body: "[Placeholder — confirm before launch.] This website is not directed at children, and we do not knowingly collect information from a child through it. Where a parent registers a child for a church programme, that information is provided by the parent.",
+    title: "Children",
+    body: "Our forms are meant for adults. If a child wishes to join a church programme, a parent or guardian should fill in the form for them.",
   },
   {
     title: "Changes to This Policy",
-    body: "[Placeholder — confirm before launch.] We may update this policy from time to time. Any change will be published on this page with a revised date above.",
+    body: "If we change how we handle your information, we will update this page and the date below.",
   },
   {
     title: "Contact Us",
-    body: `If you have questions about this policy, please contact us at ${churchInfo.contact.email}.`,
+    body: `Questions about this policy can be sent to ${churchInfo.contact.email} or ${churchInfo.contact.phone}.`,
   },
 ];
 
@@ -73,7 +75,7 @@ export default function PrivacyPage() {
     <>
       <PageHero
         title="Privacy Policy"
-        description="[Placeholder — this page must be reviewed and completed with verified, legally accurate content before launch.]"
+        description="How we collect, use and protect the information you share with us."
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
       <Reveal as="section" className="py-20 sm:py-28">
@@ -84,13 +86,7 @@ export default function PrivacyPage() {
               <p className="mt-2 text-sm leading-relaxed text-text-muted">{s.body}</p>
             </div>
           ))}
-          {/* Deliberately left as a placeholder: printing a real date here
-              would imply this text had been reviewed and approved on that
-              date. Set it when the reviewed version is published. */}
-          <p className="text-xs text-text-muted">
-            Last updated: [Placeholder — set this date when the reviewed
-            version is published]
-          </p>
+          <p className="text-xs text-text-muted">Last updated: {LAST_UPDATED}</p>
         </div>
       </Reveal>
     </>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gift, Smartphone, Landmark, Globe2, ShieldCheck, Mail } from "lucide-react";
+import { Gift, Smartphone, Globe2, ShieldCheck, Mail } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { churchInfo } from "@/data/site";
@@ -13,40 +13,32 @@ export const metadata: Metadata = {
 const supported = [
   "Weekly worship gatherings and church operations",
   "Ministry programmes for children, youth, women and men",
-  "Missions and evangelism across Ghana",
+  "Missions and evangelism in Ghana and beyond",
   "Community outreach and support for those in need",
   "Facilities and church development",
 ];
 
 /**
- * ⚠️ PLACEHOLDER — REPLACE BEFORE LAUNCH ⚠️
+ * Mobile Money uses the church's main MTN line (churchInfo.contact.phone).
  *
- * Deliberately NO account numbers, mobile money numbers or IBANs appear here.
- * A placeholder payment detail is not a harmless placeholder: if a visitor
- * copies it, real money goes to a real stranger's account. The descriptions
- * below explain each method and direct people to the finance office instead.
- *
- * TO REPLACE: add the verified account details supplied by the finance office
- * and delete the `[Placeholder]` markers.
+ * Bank transfer is left off until the church supplies verified account
+ * details; international giving points to the finance office.
+ * Never put a guessed account number here: if a visitor copies it, real
+ * money goes to a real stranger's account.
  */
+const MOMO_NUMBER = "024 463 4135"; // Same line as churchInfo.contact.phone, in local MoMo format.
+
 const methods = [
   {
     icon: Smartphone,
-    title: "Mobile Money",
-    description:
-      "[Placeholder — the mobile money number will be published once verified by the finance office.] Mobile money is the most common way to give from within Ghana. Contact the finance office below for the current details.",
-  },
-  {
-    icon: Landmark,
-    title: "Bank Transfer",
-    description:
-      "[Placeholder — bank account details will be published once verified by the finance office.] Gifts can be made by direct transfer or a deposit at the branch. Contact the finance office below for the account details.",
+    title: "MTN Mobile Money",
+    description: `Send your gift by MTN MoMo to ${MOMO_NUMBER}. Use "Tithe", "Offering" or the name of the project as the reference.`,
   },
   {
     icon: Globe2,
     title: "International Giving",
     description:
-      "[Placeholder — international transfer instructions will be published once verified.] If you are giving from outside Ghana, please contact the finance office below and we will send you the details you need.",
+      "If you are giving from outside Ghana, including from our United Kingdom branch, please contact the finance office below and we will send you the details you need.",
   },
 ];
 
@@ -87,7 +79,7 @@ export default function GivePage() {
             <h3 className="mt-10 font-display text-xl text-primary-dark">
               Ways to Give
             </h3>
-            <div className="mt-4 grid gap-6 sm:grid-cols-3">
+            <div className="mt-4 grid gap-6 sm:grid-cols-2">
               {methods.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="rounded-card border border-grey-light bg-white p-6">
                   <Icon className="h-6 w-6 text-primary" aria-hidden />
@@ -106,9 +98,8 @@ export default function GivePage() {
               </h3>
               <p className="mt-2 text-sm text-text-muted">
                 All gifts to {churchInfo.name} are handled with transparency
-                and accountability by our finance office. [Placeholder —
-                confirm stewardship and reporting practices with the finance
-                office.] Giving is recorded, applied to the purposes listed
+                and accountability by our finance office. Giving is recorded,
+                applied to the purposes listed
                 above, and accounted for by the church leadership. If you have
                 any question about a gift you have made, please contact the
                 finance office and we will gladly answer it.
