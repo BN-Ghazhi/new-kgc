@@ -8,9 +8,9 @@ import { churchInfo } from "./site";
  * headquarters status, branch pastor, and Google Maps link (where
  * supplied).
  *
- * CONTACT: every branch uses the church's main email
- * (churchInfo.contact.email). The Ghana branches use the main church phone
- * line; the UK branch uses its own UK numbers from its published banner.
+ * CONTACT: the Ghana branches use the church's main email and phone line
+ * (churchInfo.contact). The UK branch uses its own email and UK numbers
+ * from its published banner.
  *
  * INTRODUCTIONS (`description`) are written only from the verified facts
  * above (location and pastor). Still outstanding for some branches:
@@ -342,7 +342,7 @@ export const branches: Branch[] = [
     address: "King Arthur's Hall, Andover, Hampshire SP10 4BS, United Kingdom",
     isPlaceholderAddress: false,
     phone: "07368 973175 / 07863 500428",
-    email: churchInfo.contact.email,
+    email: "kingdomgraceuk@gmail.com",
     pastorSlug: "rev-samuel-antwi",
     serviceTimes: [
       {
